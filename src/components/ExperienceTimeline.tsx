@@ -1,94 +1,68 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { timelineData } from '../data/portfolioData';
+import { timelineData, recognitionsData, skillCategories } from '../data/portfolioData';
+import { TimelineItem } from '../types';
 
+const Entry: React.FC<{ item: TimelineItem }> = ({ item }) => (
+  <li className="py-4 border-t border-[#EAE2D3] first:border-t-0 first:pt-0">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <h4 className="font-bold text-[#1E232A]">{item.title}</h4>
+      <span className="text-sm text-[#4A505C] tabular-nums">{item.period}</span>
+    </div>
+    <p className="text-sm font-semibold text-[#1F5A63]">{item.organization}</p>
+    <p className="mt-1.5 text-sm text-[#3A404B] leading-relaxed">{item.description}</p>
+  </li>
+);
+
+const ColumnTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <h3 className="text-sm font-bold text-[#C2532F] mb-4">{children}</h3>
+);
+
+/** Experience, education, awards and skills: the CV in one compact section. */
 export const ExperienceTimeline: React.FC = () => {
-  const getDotColor = (accent: string) => {
-    switch (accent) {
-      case 'teal':
-        return '#1F5A63';
-      case 'orange':
-        return '#E26D46';
-      case 'amber':
-        return '#F5AF38';
-      case 'blue':
-      default:
-        return '#1F5A63';
-    }
-  };
+  const work = timelineData.filter((t) => t.type === 'work' || t.type === 'project');
+  const education = timelineData.filter((t) => t.type === 'education' || t.type === 'certification');
 
   return (
-    <section id="experience" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10">
-        
-        {/* Section Heading */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1E232A] tracking-tight">
-            Experience & Education
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-[#737C8B] font-light max-w-md mx-auto">
-            Client and project work, university, and what came before.
-          </p>
+    <section id="experience" className="py-16 sm:py-20 border-t border-[#EAE2D3]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E232A] tracking-tight">Experience &amp; education</h2>
+
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div>
+            <ColumnTitle>Experience</ColumnTitle>
+            <ul>{work.map((item) => <Entry key={item.id} item={item} />)}</ul>
+          </div>
+
+          <div>
+            <ColumnTitle>Education</ColumnTitle>
+            <ul>{education.map((item) => <Entry key={item.id} item={item} />)}</ul>
+
+            <div className="mt-8">
+              <ColumnTitle>Awards &amp; certifications</ColumnTitle>
+              <ul className="space-y-2 text-sm text-[#3A404B]">
+                {recognitionsData.map((r) => (
+                  <li key={r.id}>
+                    <span className="font-semibold text-[#1E232A]">{r.role}</span> · {r.name}
+                    {r.year && <span className="text-[#4A505C]"> ({r.year})</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
-        {/* 2-Column Experience Rows */}
-        <div className="space-y-10 sm:space-y-12">
-          {timelineData.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.4, delay: index * 0.08 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start pb-10 border-b border-[#EAE2D3]/60 last:border-0"
-            >
-              {/* Left Column: Organization & Date */}
-              <div className="md:col-span-4">
-                <h3 className="text-base sm:text-lg font-bold text-[#1E232A]">
-                  {item.organization}
-                </h3>
-                <span className="text-xs sm:text-sm text-[#737C8B] font-medium block mt-0.5">
-                  {item.period}
-                </span>
-                <span className="text-[11px] font-semibold text-[#235E63] mt-1 inline-block">
-                  {item.location}
-                </span>
+        {/* Skills as plain rows */}
+        <div id="skills" className="mt-14 scroll-mt-28">
+          <h3 className="text-2xl font-extrabold text-[#1E232A] tracking-tight">Skills</h3>
+          <dl className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-x-16">
+            {skillCategories.map((c) => (
+              <div key={c.id} className="py-3 border-t border-[#EAE2D3] grid grid-cols-[8.5rem_minmax(0,1fr)] gap-4">
+                <dt className="text-sm font-bold text-[#1E232A]">{c.name}</dt>
+                <dd className="text-sm text-[#3A404B] leading-relaxed">{c.items}</dd>
               </div>
-
-              {/* Right Column: Colored Bullet Dot + Role + Description */}
-              <div className="md:col-span-8 flex items-start gap-4">
-                {/* Dot */}
-                <div
-                  className="w-3.5 h-3.5 rounded-full shrink-0 mt-1 shadow-xs"
-                  style={{ backgroundColor: getDotColor(item.accentColor) }}
-                />
-
-                <div className="flex-1">
-                  <h4 className="text-base sm:text-lg font-bold text-[#1E232A]">
-                    {item.title}
-                  </h4>
-                  <p className="mt-2 text-sm text-[#4A505C] font-normal leading-relaxed">
-                    {item.description}
-                  </p>
-
-                  {/* Skills Pills */}
-                  <div className="flex flex-wrap gap-1.5 mt-3.5">
-                    {item.skills.map((skill, sIdx) => (
-                      <span
-                        key={sIdx}
-                        className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white border border-[#EAE2D3] text-[#4A505C]"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-            </motion.div>
-          ))}
+            ))}
+          </dl>
         </div>
-
       </div>
     </section>
   );

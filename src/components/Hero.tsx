@@ -42,7 +42,9 @@ export const Hero: React.FC = () => {
                   <span className="absolute inset-0 rounded-full bg-[#2E9E6A] opacity-60 motion-safe:animate-ping" />
                   <span className="relative w-2 h-2 rounded-full bg-[#2E9E6A]" />
                 </span>
-                Open to internships<span className="hidden sm:inline">&nbsp;&amp; part-time roles</span> · Turin
+                <span>
+                  Open to internships<span className="hidden sm:inline"> &amp; part-time roles</span> · Turin
+                </span>
               </span>
             </motion.div>
 

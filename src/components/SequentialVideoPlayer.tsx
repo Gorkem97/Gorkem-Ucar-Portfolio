@@ -131,7 +131,7 @@ export const SequentialVideoPlayer: React.FC<SequentialVideoPlayerProps> = ({
           setPaused((p) => !p);
         }}
         aria-label={paused ? `Play ${alt} preview` : `Pause ${alt} preview`}
-        className="absolute bottom-2.5 left-2.5 z-20 w-8 h-8 rounded-full bg-[#1E232A]/75 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#1E232A] transition-colors cursor-pointer"
+        className="absolute top-2.5 left-2.5 z-20 w-8 h-8 rounded-full bg-[#1E232A]/75 backdrop-blur-md border border-white/20 text-white flex items-center justify-center hover:bg-[#1E232A] transition-colors cursor-pointer"
       >
         {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
       </button>

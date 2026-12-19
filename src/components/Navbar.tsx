@@ -17,8 +17,9 @@ export const Navbar: React.FC = () => {
         setScrolled(false);
       }
 
-      const sections = ['home', 'works', 'experience', 'skills', 'awards', 'contact'];
-      const current = sections.find((section) => {
+      const sections = ['home', 'works', 'experience', 'skills', 'contact'];
+      // Last match wins, so a nested anchor (#skills inside #experience) takes priority.
+      const current = [...sections].reverse().find((section) => {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();

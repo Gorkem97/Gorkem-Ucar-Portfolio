@@ -1,210 +1,114 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
-import { 
-  Gamepad2, 
-  Github, 
-  ArrowUpRight,
-  ChevronRight,
-  BookOpen
-} from 'lucide-react';
+import { ArrowUpRight, BookOpen, Gamepad2, Github } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
-import { Project, ProjectCategory } from '../types';
+import { Project } from '../types';
 import { ProjectModal } from './ProjectModal';
 import { SequentialVideoPlayer } from './SequentialVideoPlayer';
 
+/** Small icon links shown on a card (itch.io, GitHub, article). */
+const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
+  const { itchio, github, articleUrl, articleLabel } = project.links;
+  const cls =
+    'w-8 h-8 rounded-full flex items-center justify-center text-[#1E232A] bg-[#FAF5EB] hover:bg-[#1E232A] hover:text-white transition-colors';
+  return (
+    <div className="flex items-center gap-1.5">
+      {articleUrl && (
+        <a href={articleUrl} target="_blank" rel="noreferrer" aria-label={articleLabel ?? 'Project article'} title={articleLabel} className={cls}>
+          <BookOpen className="w-4 h-4" />
+        </a>
+      )}
+      {itchio && (
+        <a href={itchio} target="_blank" rel="noreferrer" aria-label={`Play ${project.title} on itch.io`} title="itch.io" className={cls}>
+          <Gamepad2 className="w-4 h-4" />
+        </a>
+      )}
+      {github && (
+        <a href={github} target="_blank" rel="noreferrer" aria-label={`${project.title} source on GitHub`} title="GitHub" className={cls}>
+          <Github className="w-4 h-4" />
+        </a>
+      )}
+    </div>
+  );
+};
+
 export const ProjectsSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('all');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const categories: { id: ProjectCategory; label: string }[] = [
-    { id: 'all', label: 'All Works' },
-    { id: 'software', label: 'Software' },
-    { id: 'game', label: 'Games & Jams' },
-    { id: 'vr', label: 'VR' },
-  ];
-
-  const filteredProjects = projectsData.filter((project) => {
-    if (activeCategory === 'all') return true;
-    return project.category === activeCategory;
-  });
+  const [selected, setSelected] = useState<Project | null>(null);
+  const [featured, ...others] = projectsData;
 
   return (
-    <section id="works" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
+    <section id="works" className="py-16 sm:py-20 border-t border-[#EAE2D3]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        
-        {/* Header with Title & Explore Link */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12">
-          <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1E232A] tracking-tight">
-              Selected Work
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-[#737C8B] font-light">
-              Client software, published games, VR and game-jam work, built in Unity & C#.
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E232A] tracking-tight">Selected work</h2>
+
+        {/* ===== Featured: CookLab ===== */}
+        <article className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden bg-white border border-[#EAE2D3]">
+          <div className="p-6 sm:p-8 lg:p-10 flex flex-col">
+            <p className="text-sm font-semibold text-[#C2532F]">
+              {featured.categoryLabel} · {featured.year}
             </p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-1.5 p-1 bg-white rounded-full border border-[#EAE2D3]">
-              {categories.map((category) => {
-                const isActive = activeCategory === category.id;
-                return (
-                  <button
-                    key={category.id}
-                    onClick={() => setActiveCategory(category.id)}
-                    className={`px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? 'bg-[#1E232A] text-white shadow-xs'
-                        : 'text-[#737C8B] hover:text-[#1E232A]'
-                    }`}
-                  >
-                    {category.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <a
-              href="https://github.com/Gorkem97"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden lg:inline-flex items-center gap-1 text-xs font-bold text-[#E26D46] hover:text-[#C55732] transition-colors"
-            >
-              <span>GitHub profile</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        {/* Project Cards Grid - 2 columns on desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-10">
-          {filteredProjects.slice(0, 6).map((project, index) => {
-            const headerText = project.cardText === 'dark' ? 'text-[#1E232A]' : 'text-white';
-            return (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="bg-white rounded-3xl border border-[#EAE2D3] overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group"
+            <h3 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#1E232A] tracking-tight">{featured.title}</h3>
+            <p className="mt-3 text-base text-[#3A404B] leading-relaxed">{featured.subtitle}.</p>
+            <ul className="mt-5 space-y-2.5 text-sm sm:text-[15px] text-[#3A404B] leading-relaxed">
+              {featured.features.map((f) => (
+                <li key={f} className="flex gap-2.5">
+                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#F5AF38] shrink-0" aria-hidden="true" />
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-[#4A505C]">{featured.techStack.join(' · ')}</p>
+            <div className="mt-6 lg:mt-auto lg:pt-6">
+              <button
+                type="button"
+                onClick={() => setSelected(featured)}
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E232A] hover:text-[#1F5A63] cursor-pointer"
               >
-                {/* Colored Themed Header area matching the reference image cards */}
-                <div 
-                  onClick={() => setSelectedProject(project)}
-                  style={{ backgroundColor: project.cardColor }}
-                  className="p-6 relative cursor-pointer overflow-hidden"
-                >
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <span className={`text-base sm:text-lg font-bold ${headerText}`}>
-                        {project.title}
-                      </span>
-                      <p className={`text-xs ${headerText} opacity-80 mt-0.5`}>
-                        {project.categoryLabel}
-                      </p>
-                    </div>
+                Architecture &amp; details <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <div className="min-h-[260px] lg:min-h-0 bg-[#16324A]">
+            <SequentialVideoPlayer videos={featured.videos} fallbackImage={featured.coverImage} alt={featured.title} />
+          </div>
+        </article>
 
-                    <div className="w-8 h-8 rounded-full bg-white/20 backdrop-blur-xs flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </div>
-                  </div>
-
-                  {/* Media Mockup Container */}
-                  <div className="mt-5 rounded-2xl overflow-hidden shadow-lg border-2 border-white/60 aspect-16/10 bg-[#1E232A] relative">
-                    <SequentialVideoPlayer
-                      videos={project.videos}
-                      fallbackImage={project.coverImage}
-                      alt={project.title}
-                    />
-                  </div>
+        {/* ===== Other projects ===== */}
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {others.map((project) => (
+            <article key={project.id} className="flex flex-col rounded-2xl overflow-hidden bg-white border border-[#EAE2D3]">
+              <div className="aspect-video bg-[#14181F]">
+                <SequentialVideoPlayer videos={project.videos} fallbackImage={project.coverImage} alt={project.title} />
+              </div>
+              <div className="p-5 flex-1 flex flex-col">
+                <h3 className="text-lg font-bold text-[#1E232A] leading-snug">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    className="text-left hover:text-[#1F5A63] cursor-pointer"
+                  >
+                    {project.title}
+                  </button>
+                </h3>
+                <p className="mt-0.5 text-xs font-semibold text-[#1F5A63]">{project.categoryLabel}</p>
+                <p className="mt-2.5 text-sm text-[#3A404B] leading-relaxed">{project.subtitle}.</p>
+                {project.role && <p className="mt-1.5 text-xs text-[#4A505C]">Role: {project.role}</p>}
+                <div className="mt-auto pt-4 flex items-center justify-between">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(project)}
+                    className="text-sm font-bold text-[#1E232A] hover:text-[#1F5A63] cursor-pointer"
+                  >
+                    Details
+                  </button>
+                  <ProjectLinks project={project} />
                 </div>
-
-                {/* Card Body */}
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <p className="text-xs sm:text-sm text-[#4A505C] font-normal leading-relaxed mb-4 line-clamp-2">
-                      {project.description}
-                    </p>
-
-                    {/* Tech stack tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {project.tags.slice(0, 3).map((tag, idx) => (
-                        <span
-                          key={idx}
-                          className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#FAF5EB] text-[#4A505C] border border-[#EAE2D3]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Footer Actions */}
-                  <div className="pt-4 border-t border-[#EAE2D3] flex items-center justify-between">
-                    <button
-                      onClick={() => setSelectedProject(project)}
-                      className="text-xs font-bold text-[#1E232A] group-hover:text-[#235E63] inline-flex items-center gap-1 cursor-pointer transition-colors"
-                    >
-                      <span>View Details</span>
-                      <ChevronRight className="w-3.5 h-3.5 text-[#E26D46]" />
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      {project.links.articleUrl && (
-                        <a
-                          href={project.links.articleUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          title={project.links.articleLabel || "Read Erasmus+ Publication"}
-                          className="p-2 rounded-full bg-[#FAF5EB] hover:bg-[#235E63] hover:text-white text-[#235E63] transition-all"
-                        >
-                          <BookOpen className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-
-                      {project.links.itchio && (
-                        <a
-                          href={project.links.itchio}
-                          target="_blank"
-                          rel="noreferrer"
-                          title="Play on Itch.io"
-                          className="p-2 rounded-full bg-[#FAF5EB] hover:bg-[#235E63] hover:text-white text-[#1E232A] transition-all"
-                        >
-                          <Gamepad2 className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-
-                      {project.links.github && (
-                        <a
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          title="GitHub Code"
-                          className="p-2 rounded-full bg-[#FAF5EB] hover:bg-[#1E232A] hover:text-white text-[#1E232A] transition-all"
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-
-                </div>
-              </motion.div>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
-
       </div>
 
-      {/* Detail Modal */}
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          isOpen={!!selectedProject}
-          onClose={() => setSelectedProject(null)}
-        />
-      )}
+      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
     </section>
   );
 };

@@ -10,9 +10,6 @@ export interface Project {
   longDescription: string;
   /** Optional still image shown when there is no video. */
   coverImage?: string;
-  /** Card header colour (hex) and whether header text should be dark or light. */
-  cardColor: string;
-  cardText: 'dark' | 'light';
   /** My role and team size, shown in the detail modal. */
   role?: string;
   videos?: string[];
@@ -43,24 +40,14 @@ export interface TimelineItem {
   organization: string;
   location: string;
   type: 'education' | 'work' | 'project' | 'award' | 'certification';
-  typeLabel: string;
   description: string;
-  achievements: string[];
-  skills: string[];
-  accentColor: 'teal' | 'orange' | 'amber' | 'blue';
 }
 
 export interface SkillCategory {
   id: string;
   name: string;
-  iconName: string;
-  description: string;
-  skills: {
-    name: string;
-    level: string; // e.g. "Advanced", "Proficient", "Familiar"
-    experience: string;
-    categoryTag: string;
-  }[];
+  /** Comma-separated, shown as plain text. */
+  items: string;
 }
 
 export interface RecognitionItem {
