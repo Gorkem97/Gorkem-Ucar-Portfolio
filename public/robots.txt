@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gorkem97.github.io/Gorkem-Ucar-Portfolio/sitemap.xml
