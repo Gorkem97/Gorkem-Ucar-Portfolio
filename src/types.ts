@@ -80,6 +80,7 @@ export interface PersonalInfo {
   socialLinks: {
     github: string;
     itchio: string;
+    linkedin: string;
     email: string;
   };
   avatarUrl?: string;

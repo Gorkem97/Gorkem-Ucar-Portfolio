@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Copy, Download, Gamepad2, Github, Mail } from 'lucide-react';
+import { Check, Copy, Download, Gamepad2, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo, CV_URL } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assets';
 
@@ -43,6 +43,9 @@ export const Footer: React.FC = () => {
           </a>
           <a href={personalInfo.socialLinks.github} target="_blank" rel="noreferrer" className={linkCls}>
             <Github className="w-4 h-4" /> GitHub
+          </a>
+          <a href={personalInfo.socialLinks.linkedin} target="_blank" rel="noreferrer" className={linkCls}>
+            <Linkedin className="w-4 h-4" /> LinkedIn
           </a>
           <a href={personalInfo.socialLinks.itchio} target="_blank" rel="noreferrer" className={linkCls}>
             <Gamepad2 className="w-4 h-4" /> itch.io

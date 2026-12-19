@@ -24,6 +24,7 @@ export const personalInfo: PersonalInfo = {
   socialLinks: {
     github: 'https://github.com/Gorkem97',
     itchio: 'https://gorkemucar.itch.io',
+    linkedin: 'https://www.linkedin.com/in/gorkemucar1/',
     email: 'mailto:gorkem.ucar74@gmail.com',
   },
   avatarUrl: '/profile.jpg',

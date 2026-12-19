@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowDown, Check, Copy, Download, Gamepad2, Github } from 'lucide-react';
+import { ArrowDown, Check, Copy, Download, Gamepad2, Github, Linkedin } from 'lucide-react';
 import { personalInfo, highlights, CV_URL } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assets';
 
@@ -112,6 +112,14 @@ export const Hero: React.FC = () => {
                 className="inline-flex items-center gap-1.5 font-semibold text-[#1E232A] hover:text-[#1F5A63]"
               >
                 <Github className="w-4 h-4" /> GitHub
+              </a>
+              <a
+                href={personalInfo.socialLinks.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 font-semibold text-[#1E232A] hover:text-[#1F5A63]"
+              >
+                <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
               <a
                 href={personalInfo.socialLinks.itchio}
