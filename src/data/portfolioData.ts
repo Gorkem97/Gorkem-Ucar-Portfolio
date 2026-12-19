@@ -20,7 +20,7 @@ export const contentEn: SiteContent = {
   },
 
   highlights: [
-    { value: 'CookLab', label: 'Unity 6 client project, in development', href: '#works' },
+    { value: 'CookLab', label: 'Unity 6 client project for Turnike, in development', href: '#works' },
     { value: 'Erasmus+', label: 'EU-funded VR app, 2-developer team', href: '#works' },
     { value: 'Google Play', label: 'Published educational game', href: '#works' },
     { value: '30/30', label: 'Algorithms & Data Structures, PoliTo', href: '#experience' },
@@ -30,26 +30,26 @@ export const contentEn: SiteContent = {
     {
       id: 'cooklab',
       title: 'CookLab',
-      categoryLabel: '3D industrial kitchen planner · client project',
-      subtitle: 'A cross-platform (WebGL & desktop) planner for designing professional kitchens in 2D and 3D',
+      categoryLabel: '3D kitchen planner · client project for Turnike',
+      subtitle: 'A cross-platform (WebGL & desktop) planner for designing industrial kitchens in 2D and 3D, built for Turnike Industrial Kitchen Equipment',
       longDescription:
-        'CookLab lets a user draw a kitchen room, furnish it from an equipment catalog and export the result for production. Walls are generated as meshes from the room outline, with openings for doors and windows; the camera switches between a 2D plan and a 3D orbit view. Each piece of equipment knows where it can be mounted (floor, wall, countertop, ceiling); placement checks for collisions and snaps to nearby walls and equipment. The core logic is plain C#, kept separate from Unity scene code, so it can be unit-tested; every edit is a command, which gives undo/redo, and projects are saved as JSON. I use AI coding agents (Claude Code, Antigravity) to speed up development; the architecture, code review and integration are mine.',
+        'CookLab lets a user draw a kitchen room and furnish it from an equipment and countertop catalog. Walls are generated as meshes from the room outline, with doors, windows and columns, on a dynamic grid; the camera switches between a 2D plan and a 3D view. Each piece of equipment follows placement rules (floor, wall, countertop, ceiling); placement checks for collisions and smart-snaps to nearby walls and equipment, Figma-style. The code is organised in layers, with undo/redo and JSON save/load. Quality tiers for PC, WebGL and mobile and a runtime performance monitor keep it running smoothly in the browser. I use AI coding tools (Claude Code, Antigravity) to speed up development; the architecture, review and integration are mine.',
       coverImage: '/images/cooklab.webp',
       role: 'Unity developer · client project',
-      techStack: ['Unity 6', 'C#', 'URP', 'WebGL', 'NUnit', 'DXF / GLB export'],
-      year: '2026 – Present',
+      techStack: ['Unity 6', 'C#', 'URP', 'WebGL'],
+      year: 'Nov 2026 – Present',
       metrics: { label: 'Platforms', value: 'WebGL & desktop' },
       links: {},
       features: [
-        'Room editor: walls generated as meshes from the room outline, with door and window openings.',
-        '2D plan ↔ 3D orbit camera switching.',
-        'Equipment catalog with placement rules (floor, wall, countertop, ceiling), collision checks and snapping.',
-        'Export to CSV (equipment list), DXF (2D CAD drawing) and GLB (3D model).',
+        'Room editor: procedural wall meshes with doors, windows and columns, and a dynamic grid.',
+        '2D plan ↔ 3D camera switching.',
+        'Equipment & countertop catalog with placement rules, collision checks and Figma-style smart snapping.',
+        'Undo/redo and JSON save/load.',
       ],
       technicalHighlights: [
-        'Core logic in plain C#, separated from Unity scene code and covered by NUnit tests.',
-        'Undo/redo with the Command pattern; JSON save/load.',
-        'AI coding agents (Claude Code, Antigravity) used for speed; architecture, code review and integration owned by me.',
+        'Layered C# architecture: core logic kept separate from Unity scene and UI code.',
+        'PC / WebGL / mobile quality tiers and a runtime performance monitor.',
+        'AI coding tools (Claude Code, Antigravity) used for speed; architecture, review and integration owned by me.',
       ],
     },
     {
@@ -58,8 +58,8 @@ export const contentEn: SiteContent = {
       categoryLabel: 'Erasmus+ VR application',
       subtitle: 'An educational VR application about women in science, built for an EU-funded Erasmus+ project',
       longDescription:
-        'Built for the Erasmus+ project "Digital Bridges Over the Gender Gap", this VR application lets users explore the stories and achievements of pioneering women scientists and the obstacles they faced. We were a team of two developers; my responsibility was environment design: building the immersive, interactive 3D spaces the experience takes place in.',
-      role: 'Environment design · 2-developer team',
+        'Built for the Erasmus+ project "Digital Bridges Over the Gender Gap", this VR application lets users explore the stories and achievements of pioneering women scientists and the obstacles they faced. We were a team of two developers; I owned environment and interaction design: building the immersive 3D spaces the experience takes place in and how users interact with them. I presented the project in Quarteira, Portugal.',
+      role: 'Environment & interaction design · 2-developer team',
       videos: ['/videos/vr.mp4'],
       techStack: ['Unity', 'C#', 'XR', 'Blender'],
       year: 'Oct 2025 – Mar 2026',
@@ -70,7 +70,8 @@ export const contentEn: SiteContent = {
       },
       features: [
         'Interactive 3D environments presenting the stories of pioneering women scientists.',
-        'Designed and built the environments in a 2-developer team.',
+        'Designed and built the environments and interactions in a 2-developer team.',
+        'Presented the project in Quarteira, Portugal.',
       ],
       technicalHighlights: [],
     },
@@ -84,7 +85,7 @@ export const contentEn: SiteContent = {
       role: 'Design & development',
       videos: ['/videos/greenkids/greenkids_1.mp4', '/videos/greenkids/greenkids_2.mp4'],
       techStack: ['Unity', 'C#', 'Android', 'PC'],
-      year: 'Published',
+      year: '2022',
       metrics: { label: 'Platforms', value: 'Google Play · PC' },
       links: {
         itchio: 'https://gorkemucar.itch.io/greenmate',
@@ -99,21 +100,21 @@ export const contentEn: SiteContent = {
     },
     {
       id: 'game-jam-series',
-      title: 'Game Jams & Prototypes',
-      categoryLabel: 'Boğaziçi Game Jam and others',
-      subtitle: '3 game jams in 3-person teams, 2 playable prototypes, plus solo prototypes',
+      title: 'Game Jams',
+      categoryLabel: 'Boğaziçi Game Jam · Mağara Jam',
+      subtitle: 'Playable prototypes built under tight deadlines',
       longDescription:
-        'Game jams are where I learned to scope ruthlessly and ship. I took part in 3 jams, including Boğaziçi Game Jam, each time in a 3-person team, and we delivered 2 playable prototypes: Saving the Password and a co-op platformer concept. Outside jams I build small prototypes to practise specific systems, such as InnerBleed, a 2D action prototype focused on combat feel.',
-      role: '3-person jam teams; InnerBleed solo',
+        'Game jams are where I learned to scope ruthlessly and ship. At Boğaziçi Game Jam I built Saving the Password and Smoking Until the End in 3-person teams. At Mağara Jam I built InnerBleed, an FPS prototype with light strategy elements.',
+      role: '3-person teams at Boğaziçi Game Jam',
       videos: ['/videos/jam/trapped.mp4', '/videos/jam/smoke.mp4', '/videos/jam/jam_gameplay.mp4'],
-      techStack: ['Unity', 'C#', 'Aseprite'],
+      techStack: ['Unity', 'C#'],
       year: '2022 – Present',
-      metrics: { label: 'Jams', value: '3 jams · 2 prototypes' },
+      metrics: { label: 'Jams', value: 'Boğaziçi · Mağara' },
       links: {},
       features: [
-        'Saving the Password: playable game-jam prototype built in a 3-person team.',
-        'Concept co-op platformer: playable game-jam prototype built in a 3-person team.',
-        'InnerBleed: 2D action prototype with a 3-hit combo system, timed parry/block, i-frame dodge and gamepad support.',
+        'Saving the Password (Boğaziçi Game Jam, 3-person team).',
+        'Smoking Until the End (Boğaziçi Game Jam, 3-person team).',
+        'InnerBleed (Mağara Jam): an FPS prototype with light strategy elements.',
       ],
       technicalHighlights: [],
     },
@@ -141,12 +142,12 @@ export const contentEn: SiteContent = {
   timeline: [
     {
       id: 'cooklab',
-      period: '2026 – Present',
+      period: 'Nov 2026 – Present',
       title: 'Unity Developer',
-      organization: 'CookLab (client project)',
+      organization: 'CookLab · Turnike Industrial Kitchen Equipment (client project)',
       type: 'work',
       description:
-        'Building a cross-platform (WebGL & desktop) 3D industrial kitchen planner in Unity 6 for a real client: room editor, equipment catalog with placement rules, and CSV/DXF/GLB export.',
+        'Building a cross-platform (WebGL & desktop) 3D kitchen planner in Unity 6: room editor, equipment and countertop catalog with placement rules, undo/redo and JSON save/load.',
     },
     {
       id: 'erasmus-vr',
@@ -155,7 +156,7 @@ export const contentEn: SiteContent = {
       organization: 'Erasmus+ project “Digital Bridges Over the Gender Gap”',
       type: 'work',
       description:
-        'Co-developed an educational VR application in a 2-developer team; owned environment design, building the immersive, interactive 3D spaces users explore.',
+        'Co-developed an educational VR application in a 2-developer team; owned environment and interaction design, building the immersive 3D spaces users explore. Presented the project in Quarteira, Portugal.',
     },
     {
       id: 'aiesec',
@@ -185,11 +186,11 @@ export const contentEn: SiteContent = {
     },
     {
       id: 'game-academy',
-      period: 'Apr 2021 – Apr 2022',
+      period: '2021',
       title: 'Hypercasual Game Development Program',
       organization: 'Game Academy, İzmir',
       type: 'education',
-      description: 'Where I started with Unity: rapid prototyping of hypercasual games, C# scripting and short team sprints.',
+      description: 'Where I started with Unity: building hypercasual prototypes focused on core loops and game feel.',
     },
     {
       id: 'high-school',
@@ -202,17 +203,15 @@ export const contentEn: SiteContent = {
   ],
 
   recognitions: [
-    { id: 'icyss', name: 'ICYSS', role: 'Presentation Award', year: '2021' },
+    { id: 'icyss', name: 'ICYSS (International Conference of Young Social Scientists)', role: 'Awards for presenting myGreenMate', year: '' },
     { id: 'esp', name: 'JA Europe / GençBizz', role: 'Entrepreneurial Skills Pass (ESP)', year: '2022' },
-    { id: 'orchestra', name: 'Buca Municipality', role: 'Orchestra Concert Award', year: '' },
   ],
 
   skills: [
-    { id: 'engine', name: 'Game / Engine', items: 'Unity (URP, UI Toolkit, Input System, XR), procedural meshes, physics-based gameplay' },
-    { id: 'programming', name: 'Programming', items: 'C# (primary), Java, C, Python (basic)' },
-    { id: 'engineering', name: 'Engineering', items: 'OOP, layered architecture, design patterns (e.g. Command), unit testing (NUnit)' },
-    { id: 'tools', name: 'Tools', items: 'Git, GitHub, GitLab, Visual Studio, Rider, Claude Code, Antigravity' },
+    { id: 'programming', name: 'Programming', items: 'C#, Java, C, Python (basic)' },
+    { id: 'tools', name: 'Tools', items: 'Unity, Git / GitHub / GitLab, Docker (basic), Visual Studio' },
     { id: 'art', name: '3D / Art', items: 'Blender, Aseprite, Krita, Affinity Designer' },
+    { id: 'ai', name: 'AI tools', items: 'Claude Code, Antigravity / Gemini' },
     { id: 'languages', name: 'Languages', items: 'Turkish (native), English (C1), Italian (A2)' },
   ],
 };

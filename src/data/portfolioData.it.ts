@@ -18,7 +18,7 @@ export const contentIt: {
   },
 
   highlights: [
-    { value: 'CookLab', label: 'Progetto per un cliente in Unity 6, in sviluppo', href: '#works' },
+    { value: 'CookLab', label: 'Progetto in Unity 6 per Turnike, in sviluppo', href: '#works' },
     { value: 'Erasmus+', label: 'App VR finanziata dall’UE, team di 2 sviluppatori', href: '#works' },
     { value: 'Google Play', label: 'Gioco educativo pubblicato', href: '#works' },
     { value: '30/30', label: 'Algoritmi e Strutture Dati, PoliTo', href: '#experience' },
@@ -26,31 +26,31 @@ export const contentIt: {
 
   projects: {
     cooklab: {
-      categoryLabel: 'Configuratore 3D di cucine industriali · progetto per un cliente',
-      subtitle: 'Un configuratore multipiattaforma (WebGL e desktop) per progettare cucine professionali in 2D e 3D',
+      categoryLabel: 'Configuratore 3D di cucine · progetto per Turnike',
+      subtitle: 'Un configuratore multipiattaforma (WebGL e desktop) per progettare cucine industriali in 2D e 3D, realizzato per Turnike Industrial Kitchen Equipment',
       longDescription:
-        'CookLab permette di disegnare una cucina, arredarla da un catalogo di attrezzature ed esportare il risultato per la produzione. Le pareti vengono generate come mesh a partire dal perimetro della stanza, con aperture per porte e finestre; la camera passa da una pianta 2D a una vista 3D orbitale. Ogni attrezzatura sa dove può essere montata (pavimento, parete, piano di lavoro, soffitto); il posizionamento controlla le collisioni e si aggancia a pareti e attrezzature vicine. La logica principale è in C# puro, separata dal codice di scena di Unity, così si può testare con unit test; ogni modifica è un comando, il che permette undo/redo, e i progetti si salvano in JSON. Uso agenti di coding AI (Claude Code, Antigravity) per lavorare più velocemente; architettura, code review e integrazione sono mie.',
+        'CookLab permette di disegnare una cucina e arredarla da un catalogo di attrezzature e piani di lavoro. Le pareti vengono generate come mesh a partire dal perimetro della stanza, con porte, finestre e pilastri, su una griglia dinamica; la camera passa da una pianta 2D a una vista 3D. Ogni attrezzatura segue regole di posizionamento (pavimento, parete, piano di lavoro, soffitto); il posizionamento controlla le collisioni e si aggancia a pareti e attrezzature vicine, come in Figma. Il codice è organizzato a livelli, con undo/redo e salvataggio/caricamento in JSON. Livelli di qualità per PC, WebGL e mobile e un monitor delle prestazioni a runtime lo mantengono fluido anche nel browser. Uso strumenti di coding AI (Claude Code, Antigravity) per lavorare più velocemente; architettura, revisione e integrazione sono mie.',
       role: 'Sviluppatore Unity · progetto per un cliente',
-      year: '2026 – oggi',
+      year: 'nov 2026 – oggi',
       metrics: { label: 'Piattaforme', value: 'WebGL e desktop' },
       features: [
-        'Editor di stanze: pareti generate come mesh dal perimetro, con aperture per porte e finestre.',
-        'Passaggio tra pianta 2D e vista 3D orbitale.',
-        'Catalogo di attrezzature con regole di posizionamento (pavimento, parete, piano di lavoro, soffitto), controllo delle collisioni e snapping.',
-        'Esportazione in CSV (lista attrezzature), DXF (disegno CAD 2D) e GLB (modello 3D).',
+        'Editor di stanze: pareti generate come mesh, con porte, finestre e pilastri, e griglia dinamica.',
+        'Passaggio tra pianta 2D e vista 3D.',
+        'Catalogo di attrezzature e piani di lavoro con regole di posizionamento, controllo delle collisioni e smart snapping in stile Figma.',
+        'Undo/redo e salvataggio/caricamento in JSON.',
       ],
       technicalHighlights: [
-        'Logica principale in C# puro, separata dal codice di scena di Unity e coperta da test NUnit.',
-        'Undo/redo con il pattern Command; salvataggio/caricamento in JSON.',
-        'Agenti di coding AI (Claude Code, Antigravity) usati per la velocità; architettura, code review e integrazione sono responsabilità mia.',
+        'Architettura C# a livelli: la logica principale è separata dal codice di scena e di interfaccia di Unity.',
+        'Livelli di qualità per PC / WebGL / mobile e un monitor delle prestazioni a runtime.',
+        'Strumenti di coding AI (Claude Code, Antigravity) usati per la velocità; architettura, revisione e integrazione sono responsabilità mia.',
       ],
     },
     'vr-spatial-experience': {
       categoryLabel: 'Applicazione VR Erasmus+',
       subtitle: 'Un’applicazione VR educativa sulle donne nella scienza, realizzata per un progetto Erasmus+ finanziato dall’UE',
       longDescription:
-        'Realizzata per il progetto Erasmus+ "Digital Bridges Over the Gender Gap", questa applicazione VR permette di esplorare le storie e i risultati di scienziate pioniere e gli ostacoli che hanno affrontato. Eravamo un team di due sviluppatori; io mi sono occupato dell’environment design, cioè della costruzione degli spazi 3D immersivi e interattivi in cui si svolge l’esperienza.',
-      role: 'Environment design · team di 2 sviluppatori',
+        'Realizzata per il progetto Erasmus+ "Digital Bridges Over the Gender Gap", questa applicazione VR permette di esplorare le storie e i risultati di scienziate pioniere e gli ostacoli che hanno affrontato. Eravamo un team di due sviluppatori; io mi sono occupato dell’environment e dell’interaction design, cioè degli spazi 3D immersivi in cui si svolge l’esperienza e di come l’utente interagisce con essi. Ho presentato il progetto a Quarteira, in Portogallo.',
+      role: 'Environment e interaction design · team di 2 sviluppatori',
       year: 'ott 2025 – mar 2026',
       metrics: { label: 'Finanziamento', value: 'UE Erasmus+' },
       links: {
@@ -59,7 +59,8 @@ export const contentIt: {
       },
       features: [
         'Ambienti 3D interattivi che raccontano le storie di scienziate pioniere.',
-        'Ambienti progettati e realizzati in un team di 2 sviluppatori.',
+        'Ambienti e interazioni progettati e realizzati in un team di 2 sviluppatori.',
+        'Progetto presentato a Quarteira, in Portogallo.',
       ],
     },
     'greenmate-eco-game': {
@@ -68,7 +69,7 @@ export const contentIt: {
       longDescription:
         'myGreenMate insegna ai bambini la consapevolezza ambientale e la sostenibilità. L’ho progettato, sviluppato e pubblicato su Google Play, poi l’ho portato su PC, dove si può giocare su itch.io. Il gioco è pensato per essere usato insieme a un gioco da tavolo fisico.',
       role: 'Game design e sviluppo',
-      year: 'Pubblicato',
+      year: '2022',
       metrics: { label: 'Piattaforme', value: 'Google Play · PC' },
       features: [
         'Insegna ai bambini la consapevolezza ambientale e la sostenibilità giocando.',
@@ -77,18 +78,17 @@ export const contentIt: {
       ],
     },
     'game-jam-series': {
-      title: 'Game jam e prototipi',
-      categoryLabel: 'Boğaziçi Game Jam e altre',
-      subtitle: '3 game jam in team di 3 persone, 2 prototipi giocabili e alcuni prototipi personali',
+      title: 'Game jam',
+      subtitle: 'Prototipi giocabili realizzati con scadenze strette',
       longDescription:
-        'Nelle game jam ho imparato a ridurre lo scope e a consegnare. Ho partecipato a 3 jam, tra cui la Boğaziçi Game Jam, sempre in team di 3 persone, e abbiamo consegnato 2 prototipi giocabili: Saving the Password e il concept di un platformer cooperativo. Fuori dalle jam realizzo piccoli prototipi per esercitarmi su sistemi specifici, come InnerBleed, un prototipo d’azione 2D incentrato sul feeling del combattimento.',
-      role: 'Team di 3 persone nelle jam; InnerBleed da solo',
+        'Nelle game jam ho imparato a ridurre lo scope e a consegnare. Alla Boğaziçi Game Jam ho realizzato Saving the Password e Smoking Until the End in team di 3 persone. Alla Mağara Jam ho realizzato InnerBleed, un prototipo FPS con leggeri elementi strategici.',
+      role: 'Team di 3 persone alla Boğaziçi Game Jam',
       year: '2022 – oggi',
-      metrics: { label: 'Jam', value: '3 jam · 2 prototipi' },
+      metrics: { label: 'Jam', value: 'Boğaziçi · Mağara' },
       features: [
-        'Saving the Password: prototipo giocabile realizzato in una game jam, in un team di 3 persone.',
-        'Platformer cooperativo (concept): prototipo giocabile realizzato in una game jam, in un team di 3 persone.',
-        'InnerBleed: prototipo d’azione 2D con combo a 3 colpi, parata a tempo, schivata con i-frame e supporto al gamepad.',
+        'Saving the Password (Boğaziçi Game Jam, team di 3 persone).',
+        'Smoking Until the End (Boğaziçi Game Jam, team di 3 persone).',
+        'InnerBleed (Mağara Jam): un prototipo FPS con leggeri elementi strategici.',
       ],
     },
     'ww2-military-management': {
@@ -109,18 +109,18 @@ export const contentIt: {
 
   timeline: {
     cooklab: {
-      period: '2026 – oggi',
+      period: 'nov 2026 – oggi',
       title: 'Sviluppatore Unity',
-      organization: 'CookLab (progetto per un cliente)',
+      organization: 'CookLab · Turnike Industrial Kitchen Equipment (progetto per un cliente)',
       description:
-        'Sviluppo in Unity 6 un configuratore 3D multipiattaforma (WebGL e desktop) di cucine industriali per un cliente reale: editor di stanze, catalogo di attrezzature con regole di posizionamento ed esportazione CSV/DXF/GLB.',
+        'Sviluppo in Unity 6 un configuratore 3D di cucine multipiattaforma (WebGL e desktop): editor di stanze, catalogo di attrezzature e piani di lavoro con regole di posizionamento, undo/redo e salvataggio in JSON.',
     },
     'erasmus-vr': {
       period: 'ott 2025 – mar 2026',
       title: 'Sviluppatore VR',
       organization: 'Progetto Erasmus+ “Digital Bridges Over the Gender Gap”',
       description:
-        'Ho co-sviluppato un’applicazione VR educativa in un team di 2 sviluppatori, occupandomi dell’environment design: gli spazi 3D immersivi e interattivi che l’utente esplora.',
+        'Ho co-sviluppato un’applicazione VR educativa in un team di 2 sviluppatori, occupandomi dell’environment e dell’interaction design: gli spazi 3D immersivi che l’utente esplora. Ho presentato il progetto a Quarteira, in Portogallo.',
     },
     aiesec: {
       period: 'set 2024 – gen 2025',
@@ -141,9 +141,9 @@ export const contentIt: {
       description: 'Corsi rilevanti: Algoritmi e Strutture Dati (30/30), Programmazione a Oggetti (Java), Reti di Calcolatori.',
     },
     'game-academy': {
-      period: 'apr 2021 – apr 2022',
+      period: '2021',
       title: 'Programma di sviluppo di giochi hypercasual',
-      description: 'Dove ho iniziato con Unity: prototipazione rapida di giochi hypercasual, scripting in C# e brevi sprint in team.',
+      description: 'Dove ho iniziato con Unity: prototipi hypercasual incentrati sul core loop e sul game feel.',
     },
     'high-school': {
       period: 'set 2019 – giu 2023',
@@ -154,16 +154,14 @@ export const contentIt: {
   },
 
   recognitions: {
-    icyss: { role: 'Premio per la presentazione' },
-    orchestra: { name: 'Comune di Buca', role: 'Premio per un concerto d’orchestra' },
+    icyss: { role: 'Premi per la presentazione di myGreenMate' },
   },
 
   skills: {
-    engine: { name: 'Game / Engine', items: 'Unity (URP, UI Toolkit, Input System, XR), mesh procedurali, gameplay basato sulla fisica' },
-    programming: { name: 'Programmazione', items: 'C# (principale), Java, C, Python (base)' },
-    engineering: { name: 'Ingegneria del software', items: 'OOP, architettura a livelli, design pattern (es. Command), unit test (NUnit)' },
-    tools: { name: 'Strumenti', items: 'Git, GitHub, GitLab, Visual Studio, Rider, Claude Code, Antigravity' },
+    programming: { name: 'Programmazione', items: 'C#, Java, C, Python (base)' },
+    tools: { name: 'Strumenti', items: 'Unity, Git / GitHub / GitLab, Docker (base), Visual Studio' },
     art: { name: '3D / Grafica', items: 'Blender, Aseprite, Krita, Affinity Designer' },
+    ai: { name: 'Strumenti AI', items: 'Claude Code, Antigravity / Gemini' },
     languages: { name: 'Lingue', items: 'Turco (madrelingua), inglese (C1), italiano (A2)' },
   },
 };
