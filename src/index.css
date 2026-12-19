@@ -4,7 +4,7 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-heading: 'Outfit', sans-serif;
-    --font-hand: 'Caveat', 'Sacramento', cursive;
+    --font-hand: 'Caveat', cursive;
   }
 
   body {
