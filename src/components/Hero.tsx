@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
-import { motion } from 'motion/react';
 import { ArrowDown, Check, Copy, Download, Gamepad2, Github, Linkedin } from 'lucide-react';
-import { personalInfo, highlights, CV_URL } from '../data/portfolioData';
+import { CV_URL } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assets';
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay },
-});
+import { useLang } from '../i18n';
 
 export const Hero: React.FC = () => {
+  const { t, content } = useLang();
+  const { personalInfo, highlights } = content;
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
@@ -23,159 +19,119 @@ export const Hero: React.FC = () => {
       .catch(() => {});
   };
 
-  return (
-    <section id="home" className="relative pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+  const social = [
+    { href: personalInfo.socialLinks.github, label: 'GitHub', Icon: Github },
+    { href: personalInfo.socialLinks.linkedin, label: 'LinkedIn', Icon: Linkedin },
+    { href: personalInfo.socialLinks.itchio, label: 'itch.io', Icon: Gamepad2 },
+  ];
 
+  return (
+    <section id="home" className="bg-drafting border-b border-line pt-24 sm:pt-28 pb-12 sm:pb-16">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* ===== Text ===== */}
           <div className="lg:col-span-7">
-            <motion.div {...fadeUp(0)} className="flex items-center gap-4">
-              {/* Compact portrait for phones; the large one is in the right column on desktop. */}
+            <div className="flex items-center gap-4">
               <img
                 src={getAssetUrl('/profile.jpg')}
-                alt="Görkem Uçar"
-                className="lg:hidden w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white shadow-md"
+                alt={t.hero.photoAlt}
+                className="lg:hidden w-20 h-20 object-cover border-2 border-ink shadow-[5px_5px_0_var(--color-accent)]"
               />
-              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#EAE2D3] text-xs sm:text-sm font-semibold text-[#1E232A] shadow-xs">
-                <span className="relative flex w-2 h-2">
-                  <span className="absolute inset-0 rounded-full bg-[#2E9E6A] opacity-60 motion-safe:animate-ping" />
-                  <span className="relative w-2 h-2 rounded-full bg-[#2E9E6A]" />
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-card border border-ink/15 text-sm font-semibold text-ink">
+                <span className="relative flex w-2 h-2 shrink-0" aria-hidden="true">
+                  <span className="absolute inset-0 rounded-full bg-[#1f9d63] opacity-60 motion-safe:animate-ping" />
+                  <span className="relative w-2 h-2 rounded-full bg-[#1f9d63]" />
                 </span>
-                <span>
-                  Open to internships<span className="hidden sm:inline"> &amp; part-time roles</span> · Turin
-                </span>
+                <span className="sm:hidden">{t.hero.badgeShort}</span>
+                <span className="hidden sm:inline">{t.hero.badge}</span>
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              {...fadeUp(0.08)}
-              className="mt-6 sm:mt-8 text-5xl sm:text-6xl lg:text-7xl font-extrabold text-[#1E232A] tracking-tight leading-[1.02]"
-            >
+            <h1 className="mt-6 sm:mt-8 text-5xl sm:text-7xl lg:text-[5.25rem] font-extrabold leading-[0.98]">
               Görkem Uçar
-            </motion.h1>
+            </h1>
+            <p className="mt-3 text-xl sm:text-2xl font-bold text-accent-ink [font-stretch:112%]">{t.hero.role}</p>
 
-            <motion.p {...fadeUp(0.14)} className="mt-3 text-xl sm:text-2xl font-bold text-[#1F5A63]">
-              Unity &amp; Software Developer
-            </motion.p>
-
-            <motion.p {...fadeUp(0.2)} className="mt-5 max-w-xl text-base sm:text-lg text-[#3A404B] leading-relaxed">
-              I build games and interactive 3D software in Unity &amp; C#. Right now I'm developing{' '}
-              <a href="#works" className="font-semibold text-[#1E232A] underline decoration-[#F5AF38] decoration-2 underline-offset-4 hover:text-[#1F5A63]">
+            <p className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed">
+              {t.hero.pitchBefore}
+              <a href="#works" className="font-bold text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent-ink">
                 CookLab
               </a>
-              , a 3D industrial kitchen planner for a real client. Third-year Computer Engineering student at Politecnico di Torino.
-            </motion.p>
+              {t.hero.pitchAfter}
+            </p>
 
-            {/* Calls to action */}
-            <motion.div {...fadeUp(0.26)} className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#works"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#1E232A] hover:bg-[#1F5A63] text-white text-sm font-bold shadow-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ink text-white text-sm font-bold hover:bg-accent transition-colors"
               >
-                See my work
-                <ArrowDown className="w-4 h-4" />
+                {t.hero.seeWork} <ArrowDown className="w-4 h-4" />
               </a>
               <a
                 href={getAssetUrl(CV_URL)}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white border-2 border-[#1E232A] text-[#1E232A] hover:bg-[#1E232A] hover:text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border-2 border-ink text-ink bg-card text-sm font-bold hover:bg-ink hover:text-white transition-colors"
               >
-                <Download className="w-4 h-4" />
-                Download CV
+                <Download className="w-4 h-4" /> {t.hero.downloadCv}
               </a>
-            </motion.div>
+            </div>
 
-            {/* Contact row */}
-            <motion.div {...fadeUp(0.32)} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <a
-                  href={`mailto:${personalInfo.email}`}
-                  className="font-semibold text-[#C2532F] hover:text-[#9E3F20] underline underline-offset-4"
-                >
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <span className="inline-flex items-center gap-1">
+                <a href={`mailto:${personalInfo.email}`} className="font-semibold text-accent-ink underline underline-offset-4 hover:text-ink">
                   {personalInfo.email}
                 </a>
                 <button
                   type="button"
                   onClick={copyEmail}
-                  aria-label="Copy email address"
-                  className="p-1.5 rounded-full text-[#4A505C] hover:bg-white hover:text-[#1E232A] transition-colors cursor-pointer"
+                  aria-label={t.hero.copyEmail}
+                  className="p-2 rounded-full text-mute hover:text-ink hover:bg-card cursor-pointer"
                 >
-                  {copied ? <Check className="w-4 h-4 text-[#2E9E6A]" /> : <Copy className="w-4 h-4" />}
+                  {copied ? <Check className="w-4 h-4 text-[#1f9d63]" /> : <Copy className="w-4 h-4" />}
                 </button>
               </span>
-              <a
-                href={personalInfo.socialLinks.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#1E232A] hover:text-[#1F5A63]"
-              >
-                <Github className="w-4 h-4" /> GitHub
-              </a>
-              <a
-                href={personalInfo.socialLinks.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#1E232A] hover:text-[#1F5A63]"
-              >
-                <Linkedin className="w-4 h-4" /> LinkedIn
-              </a>
-              <a
-                href={personalInfo.socialLinks.itchio}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-[#1E232A] hover:text-[#1F5A63]"
-              >
-                <Gamepad2 className="w-4 h-4" /> itch.io
-              </a>
-            </motion.div>
+              {social.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 py-1 font-semibold text-ink hover:text-accent-ink">
+                  <Icon className="w-4 h-4" /> {label}
+                </a>
+              ))}
+            </div>
           </div>
 
-          {/* ===== Portrait (desktop) ===== */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="hidden lg:flex lg:col-span-5 justify-center"
-          >
+          {/* ===== Portrait with a drawing title block (desktop) ===== */}
+          <figure className="hidden lg:block lg:col-span-5 justify-self-end w-full max-w-[380px]">
             <div className="relative">
-              <div className="absolute -inset-6 rounded-[3rem] bg-[#1F5A63] rotate-3" aria-hidden="true" />
-              <div className="absolute -bottom-4 -left-8 w-24 h-24 rounded-full bg-[#F5AF38]" aria-hidden="true" />
+              <div className="absolute inset-0 translate-x-3 translate-y-3 bg-accent" aria-hidden="true" />
               <img
                 src={getAssetUrl('/profile.jpg')}
-                alt="Görkem Uçar"
-                className="relative w-[340px] h-[420px] object-cover rounded-[2.5rem] border-4 border-white shadow-2xl"
+                alt={t.hero.photoAlt}
+                className="relative w-full aspect-square object-cover border-2 border-ink"
               />
-              <div className="absolute -right-6 bottom-8 flex items-center gap-3 pl-2 pr-4 py-2 rounded-2xl bg-white border border-[#EAE2D3] shadow-lg">
-                <img
-                  src={getAssetUrl('/polito.jpeg')}
-                  alt=""
-                  className="w-10 h-10 rounded-full object-cover border border-[#EAE2D3]"
-                />
-                <div className="leading-tight">
-                  <div className="text-xs font-bold text-[#1E232A]">Politecnico di Torino</div>
-                  <div className="text-xs text-[#4A505C]">B.Sc. Computer Eng. · 2027</div>
-                </div>
-              </div>
             </div>
-          </motion.div>
+            <figcaption className="mt-6 grid grid-cols-2 border-2 border-ink bg-card text-xs">
+              <span className="px-3 py-2 border-r border-b border-ink font-bold text-ink">{personalInfo.name}</span>
+              <span className="px-3 py-2 border-b border-ink text-ink-2">{personalInfo.location}</span>
+              <span className="px-3 py-2 border-r border-ink font-bold text-ink">Politecnico di Torino</span>
+              <span className="px-3 py-2 text-ink-2">{t.hero.degree}</span>
+            </figcaption>
+          </figure>
         </div>
 
-        {/* ===== Highlights strip ===== */}
-        <motion.ul
-          {...fadeUp(0.4)}
-          className="mt-14 sm:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-3xl overflow-hidden border border-[#EAE2D3] bg-[#EAE2D3]"
-        >
-          {highlights.map((h) => (
-            <li key={h.value} className="bg-white">
-              <a href={h.href} className="block h-full p-5 sm:p-6 hover:bg-[#FFFBF3] transition-colors">
-                <div className="text-xl sm:text-2xl font-extrabold font-heading text-[#1E232A]">{h.value}</div>
-                <div className="mt-1 text-xs sm:text-sm text-[#4A505C] leading-snug">{h.label}</div>
+        {/* ===== Highlights ===== */}
+        <ul className="mt-12 sm:mt-16 grid grid-cols-2 lg:grid-cols-4 border-2 border-ink bg-card">
+          {highlights.map((h, i) => (
+            <li
+              key={h.value}
+              className={`${i % 2 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-ink`}
+            >
+              <a href={h.href} className="block h-full p-4 sm:p-5 hover:bg-paper transition-colors">
+                <span className="block text-xl sm:text-2xl font-extrabold text-ink [font-stretch:112%]">{h.value}</span>
+                <span className="mt-1 block text-xs sm:text-sm leading-snug">{h.label}</span>
               </a>
             </li>
           ))}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   );

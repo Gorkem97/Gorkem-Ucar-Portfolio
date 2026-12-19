@@ -1,29 +1,30 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ArrowUpRight, BookOpen, Gamepad2, Github } from 'lucide-react';
-import { projectsData } from '../data/portfolioData';
 import { Project } from '../types';
+import { useLang } from '../i18n';
+import { getAssetUrl } from '../utils/assets';
 import { ProjectModal } from './ProjectModal';
 import { SequentialVideoPlayer } from './SequentialVideoPlayer';
 
-/** Small icon links shown on a card (itch.io, GitHub, article). */
+/** Small icon links on a card (EPALE article, itch.io, GitHub). */
 const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
   const { itchio, github, articleUrl, articleLabel } = project.links;
   const cls =
-    'w-8 h-8 rounded-full flex items-center justify-center text-[#1E232A] bg-[#FAF5EB] hover:bg-[#1E232A] hover:text-white transition-colors';
+    'w-9 h-9 rounded-full flex items-center justify-center text-white/80 border border-night-line hover:bg-white hover:text-ink transition-colors';
   return (
     <div className="flex items-center gap-1.5">
       {articleUrl && (
-        <a href={articleUrl} target="_blank" rel="noreferrer" aria-label={articleLabel ?? 'Project article'} title={articleLabel} className={cls}>
+        <a href={articleUrl} target="_blank" rel="noreferrer" aria-label={articleLabel} title={articleLabel} className={cls}>
           <BookOpen className="w-4 h-4" />
         </a>
       )}
       {itchio && (
-        <a href={itchio} target="_blank" rel="noreferrer" aria-label={`Play ${project.title} on itch.io`} title="itch.io" className={cls}>
+        <a href={itchio} target="_blank" rel="noreferrer" aria-label={`${project.title}: itch.io`} title="itch.io" className={cls}>
           <Gamepad2 className="w-4 h-4" />
         </a>
       )}
       {github && (
-        <a href={github} target="_blank" rel="noreferrer" aria-label={`${project.title} source on GitHub`} title="GitHub" className={cls}>
+        <a href={github} target="_blank" rel="noreferrer" aria-label={`${project.title}: GitHub`} title="GitHub" className={cls}>
           <Github className="w-4 h-4" />
         </a>
       )}
@@ -32,73 +33,97 @@ const ProjectLinks: React.FC<{ project: Project }> = ({ project }) => {
 };
 
 export const ProjectsSection: React.FC = () => {
-  const [selected, setSelected] = useState<Project | null>(null);
-  const [featured, ...others] = projectsData;
+  const { t, content } = useLang();
+  // Store the id, not the object, so an open dialog follows a language switch.
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const [featured, ...others] = content.projects;
+  const selected = content.projects.find((p) => p.id === selectedId);
+
+  const open = (project: Project, e: React.MouseEvent<HTMLElement>) => {
+    opener.current = e.currentTarget;
+    setSelectedId(project.id);
+  };
+  const close = () => {
+    setSelectedId(null);
+    opener.current?.focus();
+  };
 
   return (
-    <section id="works" className="py-16 sm:py-20 border-t border-[#EAE2D3]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1E232A] tracking-tight">Selected work</h2>
+    <section id="works" className="bg-night text-white/75 py-16 sm:py-20">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-white">{t.work.title}</h2>
 
         {/* ===== Featured: CookLab ===== */}
-        <article className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-3xl overflow-hidden bg-white border border-[#EAE2D3]">
-          <div className="p-6 sm:p-8 lg:p-10 flex flex-col">
-            <p className="text-sm font-semibold text-[#C2532F]">
-              {featured.categoryLabel} · {featured.year}
-            </p>
-            <h3 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#1E232A] tracking-tight">{featured.title}</h3>
-            <p className="mt-3 text-base text-[#3A404B] leading-relaxed">{featured.subtitle}.</p>
-            <ul className="mt-5 space-y-2.5 text-sm sm:text-[15px] text-[#3A404B] leading-relaxed">
+        <article className="mt-8">
+          <button
+            type="button"
+            onClick={(e) => open(featured, e)}
+            aria-label={`${featured.title}: ${t.work.featuredCta}`}
+            className="block w-full rounded-xl overflow-hidden border border-night-line cursor-zoom-in"
+          >
+            <img
+              src={getAssetUrl(featured.coverImage)}
+              srcSet={`${getAssetUrl('/images/cooklab-1200.webp')} 1200w, ${getAssetUrl(featured.coverImage)} 2000w`}
+              sizes="(min-width: 1152px) 1088px, 100vw"
+              alt={t.work.screenshotAlt}
+              loading="lazy"
+              width={2000}
+              height={1115}
+              className="w-full h-auto"
+            />
+          </button>
+
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
+            <div className="lg:col-span-5">
+              <p className="text-sm font-semibold text-accent-soft">
+                {featured.categoryLabel} · {featured.year}
+              </p>
+              <h3 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-white">{featured.title}</h3>
+              <p className="mt-3 text-base leading-relaxed">{featured.subtitle}.</p>
+              <p className="mt-3 text-sm text-white/60">{featured.techStack.join(' · ')}</p>
+              <button
+                type="button"
+                onClick={(e) => open(featured, e)}
+                className="mt-5 inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white text-ink text-sm font-bold hover:bg-accent hover:text-white transition-colors cursor-pointer"
+              >
+                {t.work.featuredCta} <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+            <ul className="lg:col-span-7 space-y-3 text-[15px] leading-relaxed">
               {featured.features.map((f) => (
-                <li key={f} className="flex gap-2.5">
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#F5AF38] shrink-0" aria-hidden="true" />
+                <li key={f} className="flex gap-3">
+                  <span className="mt-2 w-2 h-2 bg-accent shrink-0" aria-hidden="true" />
                   <span>{f}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-[#4A505C]">{featured.techStack.join(' · ')}</p>
-            <div className="mt-6 lg:mt-auto lg:pt-6">
-              <button
-                type="button"
-                onClick={() => setSelected(featured)}
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E232A] hover:text-[#1F5A63] cursor-pointer"
-              >
-                Architecture &amp; details <ArrowUpRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-          <div className="min-h-[260px] lg:min-h-0 bg-[#16324A]">
-            <SequentialVideoPlayer videos={featured.videos} fallbackImage={featured.coverImage} alt={featured.title} />
           </div>
         </article>
 
         {/* ===== Other projects ===== */}
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {others.map((project) => (
-            <article key={project.id} className="flex flex-col rounded-2xl overflow-hidden bg-white border border-[#EAE2D3]">
-              <div className="aspect-video bg-[#14181F]">
+            <article key={project.id} className="flex flex-col rounded-xl overflow-hidden bg-night-2 border border-night-line">
+              <div className="aspect-video bg-black">
                 <SequentialVideoPlayer videos={project.videos} fallbackImage={project.coverImage} alt={project.title} />
               </div>
               <div className="p-5 flex-1 flex flex-col">
-                <h3 className="text-lg font-bold text-[#1E232A] leading-snug">
+                <p className="text-xs font-semibold text-accent-soft">{project.categoryLabel}</p>
+                <h3 className="mt-1 text-lg font-bold text-white leading-snug">{project.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed">{project.subtitle}.</p>
+                {project.role && (
+                  <p className="mt-2 text-xs text-white/60">
+                    {t.work.role}: {project.role}
+                  </p>
+                )}
+                <div className="mt-auto pt-5 flex items-center justify-between gap-3">
                   <button
                     type="button"
-                    onClick={() => setSelected(project)}
-                    className="text-left hover:text-[#1F5A63] cursor-pointer"
+                    onClick={(e) => open(project, e)}
+                    className="inline-flex items-center gap-1 text-sm font-bold text-white hover:text-accent-soft cursor-pointer"
                   >
-                    {project.title}
-                  </button>
-                </h3>
-                <p className="mt-0.5 text-xs font-semibold text-[#1F5A63]">{project.categoryLabel}</p>
-                <p className="mt-2.5 text-sm text-[#3A404B] leading-relaxed">{project.subtitle}.</p>
-                {project.role && <p className="mt-1.5 text-xs text-[#4A505C]">Role: {project.role}</p>}
-                <div className="mt-auto pt-4 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(project)}
-                    className="text-sm font-bold text-[#1E232A] hover:text-[#1F5A63] cursor-pointer"
-                  >
-                    Details
+                    {t.work.details} <ArrowUpRight className="w-4 h-4" />
                   </button>
                   <ProjectLinks project={project} />
                 </div>
@@ -108,7 +133,7 @@ export const ProjectsSection: React.FC = () => {
         </div>
       </div>
 
-      {selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}
+      {selected && <ProjectModal project={selected} onClose={close} />}
     </section>
   );
 };

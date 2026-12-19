@@ -1,190 +1,129 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, FileText } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { FileText, Menu, X } from 'lucide-react';
 import { CV_URL } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assets';
+import { Lang, useLang } from '../i18n';
+
+const SECTIONS = ['works', 'experience', 'skills', 'contact'] as const;
+
+const LangSwitch: React.FC = () => {
+  const { lang, setLang, t } = useLang();
+  return (
+    <div role="group" aria-label={t.nav.language} className="flex items-center rounded-full border border-line bg-card p-0.5 text-xs font-bold">
+      {(['en', 'it'] as Lang[]).map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          className={`px-2.5 py-1.5 rounded-full uppercase cursor-pointer transition-colors ${
+            lang === l ? 'bg-ink text-white' : 'text-mute hover:text-ink'
+          }`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 export const Navbar: React.FC = () => {
+  const { t } = useLang();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>('');
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
 
-      const sections = ['home', 'works', 'experience', 'skills', 'contact'];
-      // Last match wins, so a nested anchor (#skills inside #experience) takes priority.
-      const current = [...sections].reverse().find((section) => {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          return rect.top <= 160 && rect.bottom >= 160;
-        }
-        return false;
-      });
-      if (current) {
-        setActiveSection(current);
-      }
+    // Highlight the section that crosses a line just below the navbar.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
+      },
+      { rootMargin: '-90px 0px -70% 0px' },
+    );
+    SECTIONS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      observer.disconnect();
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { id: 'works', label: 'Work', href: '#works', isPill: false },
-    { id: 'experience', label: 'Experience', href: '#experience', isPill: false },
-    { id: 'skills', label: 'Skills', href: '#skills', isPill: false },
-    { id: 'contact', label: 'Contact', href: '#contact', isPill: false },
-  ];
+  const links = SECTIONS.map((id) => ({ id, label: t.nav[id === 'works' ? 'work' : id] }));
+  const cvHref = getAssetUrl(CV_URL);
 
   return (
     <header
-      id="main-navbar"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#FAF5EB]/95 backdrop-blur-md border-b border-[#EAE2D3] shadow-xs'
-          : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-40 transition-colors ${
+        scrolled || open ? 'bg-paper/95 backdrop-blur border-b border-line' : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
-        <div className="flex items-center justify-between h-22 sm:h-24">
-          
-          {/* Script Signature Logo */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#home" className="flex items-center gap-2 font-extrabold text-ink text-lg [font-stretch:112%]">
+          <span className="w-2.5 h-2.5 bg-accent" aria-hidden="true" />
+          Görkem Uçar
+        </a>
+
+        <nav className="hidden md:flex items-center gap-7 text-sm font-semibold">
+          {links.map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              aria-current={active === l.id ? 'true' : undefined}
+              className={`transition-colors ${active === l.id ? 'text-accent-ink' : 'text-ink-2 hover:text-ink'}`}
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <LangSwitch />
           <a
-            href="#home"
-            id="brand-logo"
-            className="group flex items-center focus:outline-none"
+            href={cvHref}
+            target="_blank"
+            rel="noopener"
+            className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-white text-sm font-bold hover:bg-accent transition-colors"
           >
-            <span className="font-handwriting text-3xl sm:text-4xl font-bold text-[#1E232A] group-hover:text-[#235E63] transition-colors tracking-wide">
-              Görkem
-            </span>
+            <FileText className="w-4 h-4" /> {t.nav.cv}
           </a>
-
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-10">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.id;
-              
-              if (link.isPill) {
-                return (
-                  <a
-                    key={link.id}
-                    href={link.href}
-                    id={`nav-link-${link.id}`}
-                    className={`px-4 py-1.5 rounded-full border text-xs tracking-wider font-semibold transition-all duration-200 ${
-                      isActive
-                        ? 'border-[#235E63] text-[#235E63] bg-[#235E63]/5'
-                        : 'border-[#1E232A]/20 text-[#1E232A] hover:border-[#1E232A]'
-                    }`}
-                  >
-                    ( {link.label} )
-                  </a>
-                );
-              }
-
-              return (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  id={`nav-link-${link.id}`}
-                  className={`text-sm font-semibold transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[#235E63]'
-                      : 'text-[#4A505C] hover:text-[#1E232A]'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Actions: Phone + Resume */}
-          <div className="hidden md:flex items-center gap-5">
-            <a
-              href={getAssetUrl(CV_URL)}
-              target="_blank"
-              rel="noopener"
-              id="navbar-cv-btn"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1E232A] hover:bg-[#235E63] rounded-full transition-all shadow-xs cursor-pointer"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#F5AF38]" />
-              <span>Resume</span>
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2.5">
-            <a
-              href={getAssetUrl(CV_URL)}
-              target="_blank"
-              rel="noopener"
-              id="mobile-quick-cv-btn"
-              className="px-3 py-1.5 text-[#1E232A] bg-white border border-[#EAE2D3] rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-xs"
-            >
-              <FileText className="w-3 h-3 text-[#235E63]" />
-              <span>Resume</span>
-            </a>
-
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              id="mobile-menu-toggle-btn"
-              aria-label="Toggle Menu"
-              className="p-2 rounded-full text-[#1E232A] hover:bg-[#EAE2D3]/60 transition-colors focus:outline-none"
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={t.nav.menu}
+            className="md:hidden p-2 -mr-2 rounded-full text-ink hover:bg-line/60 cursor-pointer"
+          >
+            {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-[#FAF5EB] border-b border-[#EAE2D3] px-6 pt-2 pb-6 shadow-lg overflow-hidden"
+      {open && (
+        <nav id="mobile-nav" className="md:hidden border-t border-line px-5 pb-5 pt-2 flex flex-col">
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="py-3 text-base font-semibold text-ink border-b border-line">
+              {l.label}
+            </a>
+          ))}
+          <a
+            href={cvHref}
+            target="_blank"
+            rel="noopener"
+            onClick={() => setOpen(false)}
+            className="mt-4 inline-flex items-center justify-center gap-2 py-3 rounded-full bg-ink text-white font-bold"
           >
-            <div className="flex flex-col gap-2 pt-2">
-              {navLinks.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
-                    activeSection === link.id
-                      ? 'bg-[#235E63] text-white'
-                      : 'text-[#1E232A] hover:bg-[#EAE2D3]'
-                  }`}
-                >
-                  {link.label}
-                </a>
-              ))}
-              
-              <div className="pt-4 border-t border-[#EAE2D3] flex flex-col gap-3">
-                <a
-                  href={getAssetUrl(CV_URL)}
-                  target="_blank"
-                  rel="noopener"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#1E232A] text-white text-xs font-semibold"
-                >
-                  <FileText className="w-4 h-4 text-[#F5AF38]" />
-                  <span>Download CV (PDF)</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <FileText className="w-4 h-4" /> {t.nav.cv} (PDF)
+          </a>
+        </nav>
+      )}
     </header>
   );
 };
