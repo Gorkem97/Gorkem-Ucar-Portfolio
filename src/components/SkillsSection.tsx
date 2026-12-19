@@ -27,7 +27,7 @@ export const SkillsSection: React.FC = () => {
             Technical Stack &amp; Skills
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#737C8B] font-light max-w-xl mx-auto">
-            Core capabilities spanning Unity &amp; C# since 2021, scalable architecture, AI workflow integration, practical 2D/3D &amp; lighting design, and GitHub group collaboration.
+            The tools I use day to day, with where I have used them.
           </p>
         </div>
 

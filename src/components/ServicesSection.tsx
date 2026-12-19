@@ -18,7 +18,7 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section id="services" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
+    <section id="about" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           
@@ -62,15 +62,15 @@ export const ServicesSection: React.FC = () => {
               transition={{ duration: 0.5 }}
             >
               <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#1E232A] tracking-tight leading-tight">
-                What do I bring?
+                What I work on
               </h2>
 
               <p className="mt-6 text-base sm:text-lg text-[#4A505C] font-normal leading-relaxed">
-                I help design and build scalable interactive applications and game systems with clean code. Combining hands-on Unity &amp; C# experience since 2021 with modern AI workflows, I construct modular architectures capable of expanding across diverse project domains.
+                I build games and interactive 3D software in Unity &amp; C#. Right now that means a client-facing kitchen planner with procedural walls, smart snapping and CAD export; before that, an Erasmus+ VR application, a published educational game and several game-jam prototypes.
               </p>
 
               <p className="mt-4 text-sm sm:text-base text-[#737C8B] font-light leading-relaxed">
-                Beyond core systems programming, I possess practical 3D/2D design and lighting foundations (Blender, Affinity, Aseprite) that assist development and help shape project visuals. Experienced in multidisciplinary group projects and collaborative Git/GitHub workflows.
+                I care about code that stays easy to change: layered architecture, clear patterns and unit tests. I also do my own 2D/3D art when a project needs it (Blender, Aseprite, Krita, Affinity Designer).
               </p>
             </motion.div>
 
@@ -93,19 +93,19 @@ export const ServicesSection: React.FC = () => {
 
               <div>
                 <span className="text-4xl sm:text-5xl font-extrabold text-[#1E232A] tracking-tight font-heading block">
-                  4
+                  3
                 </span>
                 <span className="text-xs sm:text-sm font-semibold text-[#737C8B] mt-1 block">
-                  Shipped Projects
+                  Released Projects
                 </span>
               </div>
 
               <div>
                 <span className="text-4xl sm:text-5xl font-extrabold text-[#1E232A] tracking-tight font-heading block">
-                  2024
+                  30/30
                 </span>
                 <span className="text-xs sm:text-sm font-semibold text-[#737C8B] mt-1 block">
-                  Politecnico di Torino
+                  Algorithms &amp; Data Structures
                 </span>
               </div>
             </motion.div>

@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
         setScrolled(false);
       }
 
-      const sections = ['home', 'services', 'works', 'experience', 'testimonials', 'contact'];
+      const sections = ['home', 'about', 'works', 'experience', 'awards', 'skills', 'contact'];
       const current = sections.find((section) => {
         const el = document.getElementById(section);
         if (el) {
@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
   }, []);
 
   const navLinks = [
-    { id: 'services', label: 'SERVICES', href: '#services', isPill: true },
+    { id: 'about', label: 'ABOUT', href: '#about', isPill: true },
     { id: 'works', label: 'WORKS', href: '#works' },
     { id: 'experience', label: 'EXPERIENCE', href: '#experience' },
     { id: 'skills', label: 'TECH STACK', href: '#skills' },

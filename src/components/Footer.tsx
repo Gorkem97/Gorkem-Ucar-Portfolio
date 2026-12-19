@@ -21,7 +21,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
           {/* Left Column: Huge Headline & "saying hi" link */}
           <div className="lg:col-span-8 space-y-8">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#1E232A] tracking-tight leading-tight max-w-2xl">
-              Let's make something amazing together.
+              Looking for a Unity or software developer intern?
             </h2>
 
             <div className="pt-2">
@@ -57,8 +57,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
 
             {/* Quick Links */}
             <div className="flex flex-col gap-2.5 pt-2 text-xs font-bold uppercase tracking-wider text-[#4A505C]">
-              <a href="#services" className="hover:text-[#1E232A] transition-colors">
-                ( SERVICES )
+              <a href="#about" className="hover:text-[#1E232A] transition-colors">
+                ABOUT
               </a>
               <a href="#works" className="hover:text-[#1E232A] transition-colors">
                 WORKS
@@ -70,7 +70,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
                 onClick={onOpenCV}
                 className="text-left text-[#E26D46] hover:text-[#C55732] transition-colors cursor-pointer"
               >
-                PRINTABLE RESUME
+                RESUME
               </button>
             </div>
           </div>

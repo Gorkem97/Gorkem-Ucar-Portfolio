@@ -31,6 +31,8 @@ export const ContactSection: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
+    // No backend: hand the message to the visitor's mail client.
+    handleDirectEmail();
     setFormSubmitted(true);
   };
 
@@ -50,7 +52,7 @@ export const ContactSection: React.FC = () => {
             Get in Touch
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#737C8B] font-light max-w-md mx-auto">
-            Available for game development collaborations, internships, and discussions.
+            Open to part-time roles and internships in game or software development, in Turin or remote.
           </p>
         </div>
 
@@ -140,10 +142,10 @@ export const ContactSection: React.FC = () => {
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-[#1E232A]">
-                  Message Sent
+                  Almost there
                 </h3>
                 <p className="mt-2 text-sm text-[#737C8B] font-light max-w-sm mx-auto">
-                  Thank you, <strong>{formData.name}</strong>. I will reply to <strong>{formData.email}</strong> shortly.
+                  Your email app should have opened with the message ready. Just press send. If nothing opened, write to <strong>{personalInfo.email}</strong>.
                 </p>
                 <div className="mt-6">
                   <button

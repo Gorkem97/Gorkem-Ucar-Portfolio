@@ -3,17 +3,15 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, 
   Printer, 
-  Download, 
   Mail, 
   Phone, 
   MapPin, 
   GraduationCap, 
   Award, 
   Code, 
-  Gamepad2,
-  CheckCircle2
+  Gamepad2
 } from 'lucide-react';
-import { personalInfo, projectsData, timelineData, skillCategories } from '../data/portfolioData';
+import { personalInfo, projectsData, timelineData, skillCategories, recognitionsData } from '../data/portfolioData';
 import { getAssetUrl } from '../utils/assets';
 
 interface CVModalProps {
@@ -80,12 +78,6 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
                   <div className="w-16 h-16 rounded-2xl overflow-hidden bg-[#FAF5EB] border border-[#EAE2D3] shrink-0 hidden sm:block">
                     <img
                       src={getAssetUrl('/profile.jpg')}
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.src.endsWith('/profile.svg')) {
-                          target.src = getAssetUrl('/profile.svg');
-                        }
-                      }}
                       alt={personalInfo.name}
                       className="w-full h-full object-cover"
                     />
@@ -123,166 +115,86 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
                 </div>
               </div>
 
-              {/* Bio Summary */}
+              {/* Summary */}
               <p className="mt-4 text-xs sm:text-sm text-[#4A505C] leading-relaxed font-light">
-                {personalInfo.bio} Focused on modular gameplay systems, scalable C# state machines, AI workflow enhancement, VR interaction systems, and cooperative GitHub team development.
+                {personalInfo.bio} {personalInfo.status}.
               </p>
             </div>
 
-            {/* Section: Education & Diplomas */}
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
-                <GraduationCap className="w-4 h-4" />
-                <span>Education &amp; Certifications</span>
-              </h2>
-
-              <div className="space-y-3">
-                <div className="bg-[#FAF5EB] p-4 rounded-2xl border border-[#EAE2D3]">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                    <span className="font-bold text-sm text-[#1E232A]">
-                      Politecnico di Torino — Bachelor of Science in Computer Engineering
-                    </span>
-                    <span className="text-xs font-bold text-[#235E63]">2024 – Present</span>
-                  </div>
-                  <div className="text-xs text-[#737C8B] mt-0.5">
-                    Location: Torino, Italy • Academic Focus: <strong>Computer Engineering</strong>
-                  </div>
-                  <p className="text-xs text-[#4A505C] mt-1.5 font-light">
-                    Core coursework in computer architecture, software engineering, and computational systems.
-                  </p>
-                </div>
-
-                <div className="bg-[#FAF5EB] p-4 rounded-2xl border border-[#EAE2D3]">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                    <span className="font-bold text-sm text-[#1E232A]">
-                      Buca İnci Özer Tırnaklı Science High School — High School Degree
-                    </span>
-                    <span className="text-xs font-bold text-[#235E63]">2018 – 2022</span>
-                  </div>
-                  <div className="text-xs text-[#737C8B] mt-0.5">
-                    Location: İzmir, Turkey • Final Grade: <strong>95.73 / 100</strong>
-                  </div>
-                  <p className="text-xs text-[#4A505C] mt-1.5 font-light">
-                    Graduated with high honors, demonstrating strong academic foundation in mathematics.
-                  </p>
-                </div>
-
-                <div className="bg-[#FAF5EB] p-4 rounded-2xl border border-[#EAE2D3]">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                    <span className="font-bold text-sm text-[#1E232A]">
-                      Game Academy (Oyun ve Uygulama Akademisi) — Game Developer Program
-                    </span>
-                    <span className="text-xs font-bold text-[#235E63]">2022 – 2023</span>
-                  </div>
-                  <p className="text-xs text-[#4A505C] mt-1.5 font-light">
-                    Hands-on training building a strong foundation in modular code design and an intuition in all aspects of video game development.
-                  </p>
-                </div>
-
-                <div className="bg-[#FAF5EB] p-4 rounded-2xl border border-[#EAE2D3]">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                    <span className="font-bold text-sm text-[#1E232A]">
-                      Entrepreneurship Skills Pass (ESP) — JA Europe
-                    </span>
-                    <span className="text-xs font-bold text-[#235E63]">2022</span>
-                  </div>
-                  <p className="text-xs text-[#4A505C] mt-1.5 font-light">
-                    International certification verifying enterprise management, product leadership, and team collaboration in national finals.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Section: Honors & Awards */}
-            <div>
-              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
-                <Award className="w-4 h-4" />
-                <span>Honors &amp; Awards</span>
-              </h2>
-
-              <div className="bg-white p-4 rounded-2xl border border-[#EAE2D3]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between">
-                  <span className="font-bold text-sm text-[#1E232A]">
-                    3rd Place in Psychology Category — ICYSS 2021
-                  </span>
-                  <span className="text-xs font-medium text-[#737C8B]">Belgrade, Serbia • 2021</span>
-                </div>
-                <p className="text-xs text-[#4A505C] mt-1 font-light">
-                  Awarded at the International Conference of Young Social Scientists for rigorous empirical research and statistical analysis.
-                </p>
-              </div>
-            </div>
-
-            {/* Section: Projects & Game Releases */}
+            {/* Projects */}
             <div>
               <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
                 <Gamepad2 className="w-4 h-4" />
-                <span>Featured Game Releases &amp; Prototypes</span>
+                <span>Projects</span>
               </h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="space-y-3">
                 {projectsData.map((p) => (
-                  <div key={p.id} className="p-3.5 rounded-2xl border border-[#EAE2D3] bg-[#FAF5EB]">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-xs text-[#1E232A]">{p.title}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-[#235E63] border border-[#EAE2D3]">
-                        {p.categoryLabel}
+                  <div key={p.id} className="p-4 rounded-2xl border border-[#EAE2D3] bg-[#FAF5EB]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                      <span className="font-bold text-sm text-[#1E232A]">
+                        {p.title} <span className="font-normal text-[#737C8B]">· {p.categoryLabel}</span>
                       </span>
+                      <span className="text-xs font-bold text-[#235E63] shrink-0">{p.year}</span>
                     </div>
-                    <p className="text-[11px] text-[#4A505C] mt-1 line-clamp-2 font-light">
-                      {p.description}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-1">
-                      {p.techStack.slice(0, 3).map((t, idx) => (
-                        <span key={idx} className="text-[9px] font-medium px-1.5 py-0.5 rounded-full bg-white text-[#737C8B] border border-[#EAE2D3]">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-xs text-[#4A505C] mt-1.5 font-light">{p.description}</p>
+                    <p className="text-[11px] text-[#737C8B] mt-1.5">{p.techStack.join(' · ')}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Section: Technical & Language Skills */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
-                  <Code className="w-4 h-4" />
-                  <span>Technical Competencies</span>
-                </h2>
-
-                <div className="space-y-2 text-xs">
-                  {skillCategories.map((cat) => (
-                    <div key={cat.id} className="p-3 rounded-2xl bg-white border border-[#EAE2D3]">
-                      <span className="font-bold text-[#1E232A] block mb-0.5">
-                        {cat.name}:
+            {/* Experience & Education */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
+                <GraduationCap className="w-4 h-4" />
+                <span>Experience &amp; Education</span>
+              </h2>
+              <div className="space-y-3">
+                {timelineData.map((item) => (
+                  <div key={item.id} className="bg-[#FAF5EB] p-4 rounded-2xl border border-[#EAE2D3]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                      <span className="font-bold text-sm text-[#1E232A]">
+                        {item.organization} — {item.title}
                       </span>
-                      <span className="text-[#737C8B] text-[11px] font-light">
-                        {cat.skills.map((s) => `${s.name} (${s.level})`).join(', ')}
-                      </span>
+                      <span className="text-xs font-bold text-[#235E63] shrink-0">{item.period}</span>
                     </div>
-                  ))}
-                </div>
+                    <p className="text-xs text-[#4A505C] mt-1.5 font-light">{item.description}</p>
+                  </div>
+                ))}
               </div>
+            </div>
 
-              <div>
-                <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
-                  <CheckCircle2 className="w-4 h-4" />
-                  <span>Language Proficiency</span>
-                </h2>
-
-                <div className="p-3.5 rounded-2xl bg-white border border-[#EAE2D3] space-y-2.5 text-xs">
-                  {personalInfo.languages.map((lang, idx) => (
-                    <div key={idx} className="flex items-center justify-between border-b border-[#EAE2D3]/60 pb-1.5 last:border-none last:pb-0">
-                      <span className="font-bold text-[#1E232A]">{lang.language}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FAF5EB] text-[#235E63] text-[11px] font-bold">
-                        {lang.level}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+            {/* Skills & Languages */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
+                <Code className="w-4 h-4" />
+                <span>Skills</span>
+              </h2>
+              <div className="space-y-2 text-xs">
+                {skillCategories.map((cat) => (
+                  <div key={cat.id} className="p-3 rounded-2xl bg-white border border-[#EAE2D3]">
+                    <span className="font-bold text-[#1E232A]">{cat.name}: </span>
+                    <span className="text-[#4A505C] font-light">
+                      {cat.skills.map((s) => (cat.id === 'languages-spoken' ? `${s.name} (${s.level})` : s.name)).join(', ')}
+                    </span>
+                  </div>
+                ))}
               </div>
+            </div>
+
+            {/* Awards */}
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#235E63] flex items-center gap-2 mb-3">
+                <Award className="w-4 h-4" />
+                <span>Awards &amp; Certifications</span>
+              </h2>
+              <ul className="space-y-1.5 text-xs text-[#4A505C]">
+                {recognitionsData.map((r) => (
+                  <li key={r.id}>
+                    <span className="font-bold text-[#1E232A]">{r.role}</span> · {r.name}{r.year ? ` (${r.year})` : ''}
+                  </li>
+                ))}
+              </ul>
             </div>
 
           </div>
@@ -290,7 +202,7 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
           {/* Bottom Bar in Modal */}
           <div className="p-4 bg-[#FAF5EB] border-t border-[#EAE2D3] flex items-center justify-between print:hidden">
             <span className="text-xs text-[#737C8B]">
-              Europass Curriculum Vitae • Görkem Uçar
+              Curriculum Vitae • Görkem Uçar
             </span>
             <button
               onClick={onClose}

@@ -1,16 +1,21 @@
-export type ProjectCategory = 'all' | 'game' | 'vr' | 'ai' | 'algorithms';
+export type ProjectCategory = 'all' | 'software' | 'game' | 'vr';
 
 export interface Project {
   id: string;
   title: string;
-  category: 'game' | 'vr' | 'ai' | 'algorithms';
+  category: Exclude<ProjectCategory, 'all'>;
   categoryLabel: string;
   subtitle: string;
   description: string;
   longDescription: string;
-  coverImage: string;
+  /** Optional still image shown when there is no video. */
+  coverImage?: string;
+  /** Card header colour (hex) and whether header text should be dark or light. */
+  cardColor: string;
+  cardText: 'dark' | 'light';
+  /** My role and team size, shown in the detail modal. */
+  role?: string;
   videos?: string[];
-  screenshots?: string[];
   tags: string[];
   techStack: string[];
   year: string;
@@ -37,7 +42,7 @@ export interface TimelineItem {
   title: string;
   organization: string;
   location: string;
-  type: 'education' | 'project' | 'award' | 'certification';
+  type: 'education' | 'work' | 'project' | 'award' | 'certification';
   typeLabel: string;
   description: string;
   achievements: string[];
@@ -56,17 +61,6 @@ export interface SkillCategory {
     experience: string;
     categoryTag: string;
   }[];
-}
-
-export interface FocusArea {
-  id: string;
-  title: string;
-  projectCount: string;
-  description: string;
-  iconName: string;
-  bgColor: string;
-  iconBg: string;
-  textColor: string;
 }
 
 export interface ServiceItem {

@@ -13,9 +13,9 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText(personalInfo.email);
+  // Let the mailto link open the mail client, and also copy the address as a convenience.
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText(personalInfo.email).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -39,9 +39,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                 transition={{ duration: 0.5 }}
               >
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#1E232A] tracking-tight leading-[1.08]">
-                  Hey There,<br />
-                  <span className="text-[#1E232A]">I'm Görkem</span>
+                  Hi, I'm<br />
+                  <span className="text-[#1E232A]">Görkem Uçar</span>
                 </h1>
+                <p className="mt-4 text-base sm:text-lg font-semibold text-[#1F5A63]">
+                  Unity &amp; Software Developer · Turin
+                </p>
               </motion.div>
 
               {/* Terracotta/Orange underlined email link */}
@@ -55,7 +58,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                   <a
                     href={`mailto:${personalInfo.email}`}
                     onClick={handleCopyEmail}
-                    title="Click to copy email address"
+                    title="Email me (address is also copied)"
                     className="text-sm sm:text-base font-semibold text-[#E26D46] hover:text-[#C55732] transition-colors flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>{personalInfo.email}</span>
@@ -79,14 +82,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
               className="mt-12 sm:mt-16 pt-6 flex items-baseline gap-3"
             >
               <span className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-[#1E232A] tracking-tight font-heading leading-none">
-                4
+                3
               </span>
               <div className="flex flex-col">
                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1E232A]">
-                  SHIPPED PROJECTS
+                  RELEASED PROJECTS
                 </span>
                 <span className="text-[11px] font-medium text-[#737C8B]">
-                  Unity &amp; C# • Since 2021
+                  Google Play • Erasmus+ VR • Game jams
                 </span>
               </div>
             </motion.div>
@@ -128,12 +131,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
               <div className="relative z-10 w-[270px] h-[340px] sm:w-[320px] sm:h-[390px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/90 bg-[#E6DFD3] group">
                 <img
                   src={getAssetUrl('/profile.jpg')}
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (!target.src.endsWith('/profile.svg')) {
-                      target.src = getAssetUrl('/profile.svg');
-                    }
-                  }}
                   alt="Görkem Uçar"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
@@ -148,7 +145,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                     <span>Polito 2024</span>
                   </div>
                   <div className="px-2.5 py-1 rounded-full bg-white/90 text-[#1E232A] text-[10px] font-bold shadow-xs">
-                    Since 2021
+                    Unity since 2021
                   </div>
                 </div>
 
@@ -169,10 +166,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
               className="lg:pt-2"
             >
               <p className="text-base sm:text-lg text-[#1E232A] font-normal leading-snug">
-                I make scalable and cooperative systems for games, enhancing productivity with AI-integrated workflows.
+                Currently building <strong className="font-semibold">CookLab</strong>, a 3D industrial kitchen planner in Unity 6, for a real client.
               </p>
-              <p className="mt-3 text-xs sm:text-sm text-[#737C8B] font-light leading-relaxed">
-                Computer Engineering student at Politecnico di Torino with hands-on Unity &amp; C# experience since 2021, focused on modular architecture and cooperative team workflows on GitHub.
+              <p className="mt-3 text-xs sm:text-sm text-[#4A505C] font-light leading-relaxed">
+                Third-year Computer Engineering student at Politecnico di Torino. Open to part-time roles and internships in game or software development.
               </p>
             </motion.div>
 
@@ -201,7 +198,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                   COMPUTER ENGINEERING
                 </span>
                 <span className="text-[9px] font-medium text-[#737C8B] uppercase tracking-wider">
-                  UNITY GAME DEVELOPER
+                  B.SC. • EXPECTED 2027
                 </span>
               </div>
             </motion.div>

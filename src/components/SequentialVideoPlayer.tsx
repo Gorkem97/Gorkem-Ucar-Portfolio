@@ -3,7 +3,7 @@ import { getAssetUrl } from '../utils/assets';
 
 interface SequentialVideoPlayerProps {
   videos?: string[];
-  fallbackImage: string;
+  fallbackImage?: string;
   alt: string;
   className?: string;
 }
@@ -83,6 +83,9 @@ export const SequentialVideoPlayer: React.FC<SequentialVideoPlayerProps> = ({
 
   // If no videos provided or all video files failed, render fallback image
   if (!hasVideos || failedIndices.size === validVideos.length) {
+    if (!fallbackImage) {
+      return <BlueprintPlaceholder label={alt} />;
+    }
     return (
       <img
         src={getAssetUrl(fallbackImage)}
@@ -131,3 +134,48 @@ export const SequentialVideoPlayer: React.FC<SequentialVideoPlayerProps> = ({
   );
 };
 
+
+/**
+ * Shown for projects without public media (e.g. client work):
+ * a stylised 2D kitchen floor plan instead of a stock photo.
+ */
+const BlueprintPlaceholder: React.FC<{ label: string }> = ({ label }) => (
+  <div
+    role="img"
+    aria-label={`${label}: stylised floor plan illustration`}
+    className="relative w-full h-full bg-[#16324A] overflow-hidden"
+  >
+    <svg viewBox="0 0 320 200" className="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="bp-minor" width="10" height="10" patternUnits="userSpaceOnUse">
+          <path d="M10 0H0V10" fill="none" stroke="#2B5578" strokeWidth="0.5" />
+        </pattern>
+        <pattern id="bp-major" width="50" height="50" patternUnits="userSpaceOnUse">
+          <rect width="50" height="50" fill="url(#bp-minor)" />
+          <path d="M50 0H0V50" fill="none" stroke="#3A6A92" strokeWidth="0.8" />
+        </pattern>
+      </defs>
+      <rect width="320" height="200" fill="url(#bp-major)" />
+      {/* Walls with a door gap and a window */}
+      <path d="M60 30H260V170H175M145 170H60V30" fill="none" stroke="#E8F1F8" strokeWidth="5" strokeLinejoin="miter" />
+      <path d="M145 170A30 30 0 0 1 175 140" fill="none" stroke="#9CC3E0" strokeWidth="1" strokeDasharray="3 2" />
+      <path d="M110 30H170" stroke="#7FB8E6" strokeWidth="5" />
+      {/* Wall-mounted counters */}
+      <rect x="64" y="34" width="120" height="22" fill="#F5AF38" fillOpacity="0.85" />
+      <rect x="234" y="34" width="22" height="80" fill="#F5AF38" fillOpacity="0.85" />
+      {/* Island with snapping guides */}
+      <rect x="118" y="88" width="70" height="32" fill="none" stroke="#F5AF38" strokeWidth="2" />
+      <path d="M118 78V130M188 78V130M108 88H198" stroke="#E26D46" strokeWidth="0.8" strokeDasharray="4 3" />
+      {/* Equipment */}
+      <circle cx="84" cy="45" r="6" fill="none" stroke="#1E232A" strokeWidth="1.5" />
+      <circle cx="104" cy="45" r="6" fill="none" stroke="#1E232A" strokeWidth="1.5" />
+      <rect x="140" y="38" width="30" height="14" fill="none" stroke="#1E232A" strokeWidth="1.5" />
+      {/* Dimension line */}
+      <path d="M60 186H260M60 182V190M260 182V190" stroke="#9CC3E0" strokeWidth="0.8" />
+      <text x="160" y="196" textAnchor="middle" fontSize="7" fill="#9CC3E0" fontFamily="monospace">6.40 m</text>
+    </svg>
+    <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#1E232A]/75 text-[10px] font-semibold text-white/90 border border-white/20">
+      Client project: screenshots coming soon
+    </span>
+  </div>
+);

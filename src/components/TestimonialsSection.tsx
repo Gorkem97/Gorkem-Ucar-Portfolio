@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Award, GraduationCap, Trophy, CheckCircle2, Sparkles } from 'lucide-react';
+import { Award, GraduationCap, Trophy } from 'lucide-react';
 import { recognitionsData } from '../data/portfolioData';
 
 export const TestimonialsSection: React.FC = () => {
@@ -27,16 +27,16 @@ export const TestimonialsSection: React.FC = () => {
   };
 
   return (
-    <section id="testimonials" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
+    <section id="awards" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
         
         {/* Section Heading */}
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1E232A] tracking-tight">
-            Honors &amp; Recognition
+            Awards &amp; Certifications
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#737C8B] font-light max-w-lg mx-auto">
-            Official competition awards, international certifications, and academic excellence honors.
+            Outside of code: research, entrepreneurship and music.
           </p>
         </div>
 
@@ -82,11 +82,6 @@ export const TestimonialsSection: React.FC = () => {
                 </p>
               </div>
 
-              {/* Verified Badge Footer */}
-              <div className="pt-4 mt-6 border-t border-[#EAE2D3]/70 flex items-center gap-1.5 text-xs font-medium text-[#1F5A63]">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Verified Credential</span>
-              </div>
 
             </motion.div>
           ))}

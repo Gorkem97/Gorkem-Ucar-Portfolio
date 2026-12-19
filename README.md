@@ -10,13 +10,13 @@ Projenize **GitHub Actions ile otomatik derleme ve yayınlama** iş akışı (`.
 
 GitHub reponuza değişiklikleri **commit edip push ettikten sonra**, sadece bir defaya mahsus şu ayarı yapmanız yeterlidir:
 
-1. GitHub'da reponuzu açın: `https://github.com/Gorkem97/Gorkem-Ucar---Portfolio`
+1. GitHub'da reponuzu açın: `https://github.com/Gorkem97/Gorkem-Ucar-Portfolio`
 2. Üst menüden **Settings** sekmesine tıklayın.
 3. Sol menüden **Pages** bölümüne tıklayın.
 4. **Build and deployment > Source** kısmında `Deploy from a branch` yerine **`GitHub Actions`** seçeneğini seçin.
 5. Sayfayı kaydedin.
 
-Artık her `git push` yaptığınızda GitHub projenizi otomatik olarak derleyip **`https://gorkem97.github.io/Gorkem-Ucar---Portfolio/`** adresinde anında yayına alacaktır! 🎉
+Artık her `git push` yaptığınızda GitHub projenizi otomatik olarak derleyip **`https://gorkem97.github.io/Gorkem-Ucar-Portfolio/`** adresinde anında yayına alacaktır! 🎉
 
 ---
 

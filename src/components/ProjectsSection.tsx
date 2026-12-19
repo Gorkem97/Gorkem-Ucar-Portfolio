@@ -18,23 +18,15 @@ export const ProjectsSection: React.FC = () => {
 
   const categories: { id: ProjectCategory; label: string }[] = [
     { id: 'all', label: 'All Works' },
+    { id: 'software', label: 'Software' },
     { id: 'game', label: 'Games & Jams' },
     { id: 'vr', label: 'VR' },
-    { id: 'ai', label: 'AI & Workflows' },
   ];
 
   const filteredProjects = projectsData.filter((project) => {
     if (activeCategory === 'all') return true;
     return project.category === activeCategory;
   });
-
-  // Assign distinct themed banner colors for cards matching project order
-  const cardThemes = [
-    { headerBg: 'bg-[#F5AF38]', badgeText: 'text-[#1E232A]', label: 'Current Project • AI Dev' },
-    { headerBg: 'bg-[#2D3E50]', badgeText: 'text-white', label: 'VR / 6-DoF' },
-    { headerBg: 'bg-[#1F5A63]', badgeText: 'text-white', label: 'Unity 3D Game' },
-    { headerBg: 'bg-[#E26D46]', badgeText: 'text-white', label: 'Game Jam Release' },
-  ];
 
   return (
     <section id="works" className="py-20 sm:py-28 bg-[#FAF5EB] border-t border-[#EAE2D3]">
@@ -44,10 +36,10 @@ export const ProjectsSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12">
           <div>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#1E232A] tracking-tight">
-              My Latest Works
+              Selected Work
             </h2>
             <p className="mt-2 text-sm sm:text-base text-[#737C8B] font-light">
-              Unity 3D games, AI workflow integration, and VR experiences.
+              Client software, published games, VR and game-jam work, built in Unity & C#.
             </p>
           </div>
 
@@ -73,12 +65,12 @@ export const ProjectsSection: React.FC = () => {
             </div>
 
             <a
-              href="https://github.com/Gorkem97?tab=repositories"
+              href="https://github.com/Gorkem97"
               target="_blank"
               rel="noreferrer"
               className="hidden lg:inline-flex items-center gap-1 text-xs font-bold text-[#E26D46] hover:text-[#C55732] transition-colors"
             >
-              <span>Explore All Repositories</span>
+              <span>GitHub profile</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -87,7 +79,7 @@ export const ProjectsSection: React.FC = () => {
         {/* Project Cards Grid - 2 columns on desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 lg:gap-10">
           {filteredProjects.slice(0, 6).map((project, index) => {
-            const theme = cardThemes[index % cardThemes.length];
+            const headerText = project.cardText === 'dark' ? 'text-[#1E232A]' : 'text-white';
             return (
               <motion.div
                 key={project.id}
@@ -100,14 +92,15 @@ export const ProjectsSection: React.FC = () => {
                 {/* Colored Themed Header area matching the reference image cards */}
                 <div 
                   onClick={() => setSelectedProject(project)}
-                  className={`p-6 ${theme.headerBg} relative cursor-pointer overflow-hidden`}
+                  style={{ backgroundColor: project.cardColor }}
+                  className="p-6 relative cursor-pointer overflow-hidden"
                 >
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className={`text-base sm:text-lg font-bold ${theme.badgeText}`}>
+                      <span className={`text-base sm:text-lg font-bold ${headerText}`}>
                         {project.title}
                       </span>
-                      <p className={`text-xs ${theme.badgeText} opacity-80 mt-0.5`}>
+                      <p className={`text-xs ${headerText} opacity-80 mt-0.5`}>
                         {project.categoryLabel}
                       </p>
                     </div>

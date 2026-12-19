@@ -27,7 +27,7 @@ export const ExperienceTimeline: React.FC = () => {
             Experience & Education
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[#737C8B] font-light max-w-md mx-auto">
-            Academic foundations, game development experience, and technical milestones.
+            Client and project work, university, and what came before.
           </p>
         </div>
 

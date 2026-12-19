@@ -25,6 +25,8 @@ interface ProjectModalProps {
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   if (!project) return null;
 
+  const hasLinks = Object.values(project.links).some(Boolean);
+
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 bg-[#1E232A]/70 backdrop-blur-xs">
@@ -82,6 +84,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <p className="text-sm sm:text-base text-white/80 font-sans mt-1">
                 {project.subtitle}
               </p>
+              {project.role && (
+                <p className="text-xs text-white/70 font-sans mt-1.5">
+                  <span className="font-semibold text-white/90">My role:</span> {project.role}
+                </p>
+              )}
             </div>
           </div>
 
@@ -89,6 +96,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           <div className="p-6 sm:p-8 space-y-6 max-h-[65vh] overflow-y-auto">
             
             {/* Action Links Bar */}
+            {hasLinks && (
             <div className="flex flex-wrap items-center gap-3 p-3 bg-white rounded-2xl border border-[#EAE2D3]">
               {project.links.itchio && (
                 <a
@@ -141,6 +149,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 </a>
               )}
             </div>
+            )}
 
             {/* Overview */}
             <div>
