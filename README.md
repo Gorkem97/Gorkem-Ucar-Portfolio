@@ -1,67 +1,36 @@
-# Görkem Uçar - Portfolio Website
+# Görkem Uçar · Portfolio
 
-Bu proje modern **React 19**, **Vite**, **TypeScript** ve **Tailwind CSS v4** ile geliştirilmiş bir Single Page Application (SPA) portfolyo sitesidir.
+Personal portfolio: React 19, Vite 6, TypeScript and Tailwind CSS v4. Deployed to GitHub Pages: https://gorkem97.github.io/Gorkem-Ucar-Portfolio/
 
----
-
-## 🌐 GitHub Pages Otomatik Yayına Alma (1 Kez Yapılacak Ayar)
-
-Projenize **GitHub Actions ile otomatik derleme ve yayınlama** iş akışı (`.github/workflows/deploy.yml`) eklendi.
-
-GitHub reponuza değişiklikleri **commit edip push ettikten sonra**, sadece bir defaya mahsus şu ayarı yapmanız yeterlidir:
-
-1. GitHub'da reponuzu açın: `https://github.com/Gorkem97/Gorkem-Ucar-Portfolio`
-2. Üst menüden **Settings** sekmesine tıklayın.
-3. Sol menüden **Pages** bölümüne tıklayın.
-4. **Build and deployment > Source** kısmında `Deploy from a branch` yerine **`GitHub Actions`** seçeneğini seçin.
-5. Sayfayı kaydedin.
-
-Artık her `git push` yaptığınızda GitHub projenizi otomatik olarak derleyip **`https://gorkem97.github.io/Gorkem-Ucar-Portfolio/`** adresinde anında yayına alacaktır! 🎉
-
----
-
-## 🚀 Bilgisayarınızda Çalıştırma Adımları
-
-Projeyi ZIP olarak indirdiğinizde doğrudan `index.html` dosyasına çift tıklayarak açamazsınız, çünkü modern React/TypeScript projelerinde tarayıcılar `.tsx` dosyalarını doğrudan çalıştıramaz. Projeyi bilgisayarınızda çalıştırmak için aşağıdaki 2 basit adımı uygulayabilirsiniz:
-
-### 1. Gereksinim
-Bilgisayarınızda [Node.js](https://nodejs.org/) kurulu olmalıdır.
-
-### 2. Geliştirme Ortamında Çalıştırma (Önerilen)
-Proje klasörünü bir terminalde (veya VS Code terminalinde) açın ve şu komutları sırasıyla çalıştırın:
+## Run locally
 
 ```bash
-# 1. Bağımlılıkları yükleyin
 npm install
-
-# 2. Geliştirme sunucusunu başlatın
-npm run dev
-```
-Terminalde çıkan adrese (`http://localhost:3000` veya `http://localhost:5173`) tarayıcınızdan girerek sitenizi canlı olarak görüntüleyebilir ve düzenleyebilirsiniz.
-
----
-
-## 📦 Statik Site Olarak Derleme (Build & Dağıtım)
-
-Siteyi GitHub Pages, Vercel, Netlify veya herhangi bir sunucuda yayınlamak ya da derlenmiş HTML/JS/CSS dosyalarını almak için:
-
-```bash
-# Projeyi derleyin
-npm run build
+npm run dev      # http://localhost:3000
+npm run build    # production build in dist/
+npm run lint     # type check (also runs in CI)
 ```
 
-Bu komut `dist/` klasörü içinde yayınlanmaya hazır optimize edilmiş statik dosyaları oluşturur.
+## Where things live
 
-Derlenen siteyi yerel sunucuyla test etmek için:
-```bash
-npm run preview
-```
+| What | Where |
+|---|---|
+| English content (source of truth, mirrors the CV) | `src/data/portfolioData.ts` |
+| Italian text, merged onto English by `id` | `src/data/portfolioData.it.ts` |
+| UI strings and the EN/IT switch | `src/i18n.tsx` |
+| Design tokens (colors, fonts) | `src/index.css` |
+| Page sections | `src/components/` |
+| CV, images, videos, share image | `public/` |
+| SEO tags and structured data | `index.html`, `public/robots.txt`, `public/sitemap.xml` |
 
----
+## Language
 
-## 🛠️ Kullanılan Teknolojiler
-- **React 19 & TypeScript**
-- **Vite 6**
-- **Tailwind CSS v4**
-- **Motion (Framer Motion)**
-- **Lucide Icons**
+The language is picked from `?lang=en|it`, then localStorage, then the browser language. Example Italian link: `/?lang=it`.
+
+## Updating the CV
+
+Replace `public/Gorkem_Ucar_CV.pdf`, then keep `portfolioData.ts` (and the Italian file) in sync with it.
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`: install, type check, build, publish to GitHub Pages (Settings → Pages → Source: GitHub Actions).
