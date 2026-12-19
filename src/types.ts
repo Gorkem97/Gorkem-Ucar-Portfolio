@@ -63,15 +63,6 @@ export interface SkillCategory {
   }[];
 }
 
-export interface ServiceItem {
-  id: string;
-  title: string;
-  count: string;
-  description: string;
-  iconType: 'game' | 'ai' | 'code' | 'architecture';
-  bgColor: string;
-}
-
 export interface RecognitionItem {
   id: string;
   name: string;

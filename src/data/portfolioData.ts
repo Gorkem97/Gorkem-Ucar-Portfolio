@@ -1,4 +1,7 @@
-import { PersonalInfo, Project, TimelineItem, SkillCategory, ServiceItem, RecognitionItem } from '../types';
+import { PersonalInfo, Project, TimelineItem, SkillCategory, RecognitionItem } from '../types';
+
+/** The CV PDF in public/. Every "Resume" / "Download CV" button links here. */
+export const CV_URL = '/Gorkem_Ucar_CV.pdf';
 
 // Single source of truth: Gorkem_Ucar_CV.pdf. Keep dates, levels and claims in sync with it.
 
@@ -44,31 +47,12 @@ export const personalInfo: PersonalInfo = {
   ],
 };
 
-export const servicesData: ServiceItem[] = [
-  {
-    id: 'unity-development',
-    title: 'Unity & C# Development',
-    count: 'Since 2021 • Games, VR, tools',
-    description: 'Gameplay systems, procedural meshes, editor-style tools and XR interaction in Unity (URP, UI Toolkit, Input System).',
-    iconType: 'game',
-    bgColor: '#1F5A63', // Deep Teal
-  },
-  {
-    id: 'software-architecture',
-    title: 'Clean, Testable Architecture',
-    count: 'Layered • Patterns • NUnit',
-    description: 'Pure C# domain layers, Command/Strategy patterns, undo/redo, JSON save/load and unit tests that keep a codebase easy to change.',
-    iconType: 'code',
-    bgColor: '#E26D46', // Terracotta
-  },
-  {
-    id: 'ai-assisted',
-    title: 'AI-Assisted Workflow',
-    count: 'Claude Code • Antigravity',
-    description: 'I use AI coding agents to move faster, while I own the architecture, code review and integration.',
-    iconType: 'ai',
-    bgColor: '#F5AF38', // Warm Amber / Mustard
-  },
+/** Four proof points shown directly under the hero. */
+export const highlights = [
+  { value: 'CookLab', label: 'Unity 6 client project, in development', href: '#works' },
+  { value: 'Erasmus+', label: 'EU-funded VR app, 2-developer team', href: '#works' },
+  { value: 'Google Play', label: 'Published educational game', href: '#works' },
+  { value: '30/30', label: 'Algorithms & Data Structures, PoliTo', href: '#experience' },
 ];
 
 export const recognitionsData: RecognitionItem[] = [

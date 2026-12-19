@@ -1,13 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Phone, FileText, ArrowRight } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { Menu, X, FileText } from 'lucide-react';
+import { CV_URL } from '../data/portfolioData';
+import { getAssetUrl } from '../utils/assets';
 
-interface NavbarProps {
-  onOpenCV: () => void;
-}
-
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
+export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -20,7 +17,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
         setScrolled(false);
       }
 
-      const sections = ['home', 'about', 'works', 'experience', 'awards', 'skills', 'contact'];
+      const sections = ['home', 'works', 'experience', 'skills', 'awards', 'contact'];
       const current = sections.find((section) => {
         const el = document.getElementById(section);
         if (el) {
@@ -39,11 +36,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
   }, []);
 
   const navLinks = [
-    { id: 'about', label: 'ABOUT', href: '#about', isPill: true },
-    { id: 'works', label: 'WORKS', href: '#works' },
-    { id: 'experience', label: 'EXPERIENCE', href: '#experience' },
-    { id: 'skills', label: 'TECH STACK', href: '#skills' },
-    { id: 'contact', label: 'CONTACT', href: '#contact' },
+    { id: 'works', label: 'Work', href: '#works', isPill: false },
+    { id: 'experience', label: 'Experience', href: '#experience', isPill: false },
+    { id: 'skills', label: 'Skills', href: '#skills', isPill: false },
+    { id: 'contact', label: 'Contact', href: '#contact', isPill: false },
   ];
 
   return (
@@ -96,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
                   key={link.id}
                   href={link.href}
                   id={`nav-link-${link.id}`}
-                  className={`text-xs tracking-wider font-semibold uppercase transition-colors duration-200 ${
+                  className={`text-sm font-semibold transition-colors duration-200 ${
                     isActive
                       ? 'text-[#235E63]'
                       : 'text-[#4A505C] hover:text-[#1E232A]'
@@ -111,36 +107,29 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
           {/* Desktop Actions: Phone + Resume */}
           <div className="hidden md:flex items-center gap-5">
             <a
-              href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-              id="navbar-phone-btn"
-              className="flex items-center gap-2.5 text-xs font-semibold text-[#1E232A] hover:text-[#235E63] transition-colors group"
-            >
-              <span>{personalInfo.phone}</span>
-              <div className="w-8 h-8 rounded-full bg-white border border-[#EAE2D3] group-hover:border-[#235E63] group-hover:bg-[#235E63] group-hover:text-white flex items-center justify-center transition-all text-[#235E63] shadow-xs">
-                <Phone className="w-3.5 h-3.5" />
-              </div>
-            </a>
-
-            <button
-              onClick={onOpenCV}
+              href={getAssetUrl(CV_URL)}
+              target="_blank"
+              rel="noopener"
               id="navbar-cv-btn"
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#1E232A] hover:bg-[#235E63] rounded-full transition-all shadow-xs cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#F5AF38]" />
               <span>Resume</span>
-            </button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center gap-2.5">
-            <button
-              onClick={onOpenCV}
+            <a
+              href={getAssetUrl(CV_URL)}
+              target="_blank"
+              rel="noopener"
               id="mobile-quick-cv-btn"
               className="px-3 py-1.5 text-[#1E232A] bg-white border border-[#EAE2D3] rounded-full text-xs font-semibold flex items-center gap-1.5 shadow-xs"
             >
               <FileText className="w-3 h-3 text-[#235E63]" />
               <span>Resume</span>
-            </button>
+            </a>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -169,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
                   key={link.id}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wider uppercase transition-colors ${
+                  className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                     activeSection === link.id
                       ? 'bg-[#235E63] text-white'
                       : 'text-[#1E232A] hover:bg-[#EAE2D3]'
@@ -181,23 +170,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
               
               <div className="pt-4 border-t border-[#EAE2D3] flex flex-col gap-3">
                 <a
-                  href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                  className="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white border border-[#EAE2D3] text-[#1E232A] text-xs font-semibold"
-                >
-                  <Phone className="w-4 h-4 text-[#235E63]" />
-                  <span>{personalInfo.phone}</span>
-                </a>
-
-                <button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenCV();
-                  }}
+                  href={getAssetUrl(CV_URL)}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => setMobileMenuOpen(false)}
                   className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#1E232A] text-white text-xs font-semibold"
                 >
                   <FileText className="w-4 h-4 text-[#F5AF38]" />
-                  <span>View Printable Resume</span>
-                </button>
+                  <span>Download CV (PDF)</span>
+                </a>
               </div>
             </div>
           </motion.div>

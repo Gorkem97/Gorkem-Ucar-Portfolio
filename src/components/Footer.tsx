@@ -1,12 +1,9 @@
 import React from 'react';
 import { ArrowUp, Github, Gamepad2, Mail, Phone, MapPin, FileText } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { personalInfo, CV_URL } from '../data/portfolioData';
+import { getAssetUrl } from '../utils/assets';
 
-interface FooterProps {
-  onOpenCV: () => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
+export const Footer: React.FC = () => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -57,21 +54,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
 
             {/* Quick Links */}
             <div className="flex flex-col gap-2.5 pt-2 text-xs font-bold uppercase tracking-wider text-[#4A505C]">
-              <a href="#about" className="hover:text-[#1E232A] transition-colors">
-                ABOUT
-              </a>
               <a href="#works" className="hover:text-[#1E232A] transition-colors">
                 WORKS
               </a>
               <a href="#experience" className="hover:text-[#1E232A] transition-colors">
                 EXPERIENCE
               </a>
-              <button
-                onClick={onOpenCV}
-                className="text-left text-[#E26D46] hover:text-[#C55732] transition-colors cursor-pointer"
+              <a
+                href={getAssetUrl(CV_URL)}
+                target="_blank"
+                rel="noopener"
+                className="text-[#E26D46] hover:text-[#C55732] transition-colors cursor-pointer"
               >
-                RESUME
-              </button>
+                DOWNLOAD CV
+              </a>
             </div>
           </div>
 
