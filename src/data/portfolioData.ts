@@ -35,11 +35,12 @@ export const contentEn: SiteContent = {
       longDescription:
         'CookLab lets a user draw a kitchen room and furnish it from an equipment and countertop catalog. Walls are generated as meshes from the room outline, with doors, windows and columns, on a dynamic grid; the camera switches between a 2D plan and a 3D view. Each piece of equipment follows placement rules (floor, wall, countertop, ceiling); placement checks for collisions and smart-snaps to nearby walls and equipment, Figma-style. The code is organised in layers, with undo/redo and JSON save/load. Quality tiers for PC, WebGL and mobile and a runtime performance monitor keep it running smoothly in the browser. I use AI coding tools (Claude Code, Antigravity) to speed up development; the architecture, review and integration are mine.',
       coverImage: '/images/cooklab.webp',
+      videos: ['/videos/cooklab/kitchen.mp4'],
       role: 'Unity developer · client project',
       techStack: ['Unity 6', 'C#', 'URP', 'WebGL'],
       year: 'Nov 2026 – Present',
       metrics: { label: 'Platforms', value: 'WebGL & desktop' },
-      links: {},
+      links: { demoUrl: '/cooklab-app/' },
       features: [
         'Room editor: procedural wall meshes with doors, windows and columns, and a dynamic grid.',
         '2D plan ↔ 3D camera switching.',

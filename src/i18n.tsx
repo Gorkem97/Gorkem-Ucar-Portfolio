@@ -27,6 +27,8 @@ const ui = {
     work: {
       title: 'Selected work',
       featuredCta: 'Architecture & details',
+      demoCta: 'Try the live demo',
+      demoNote: 'Runs in your browser · best on desktop',
       details: 'Details',
       role: 'Role',
       screenshotAlt: 'CookLab: 3D view of an L-shaped industrial kitchen with counters, cooking line, fridge and shelving',
@@ -38,6 +40,7 @@ const ui = {
       engineering: 'Engineering & architecture',
       tech: 'Technologies',
       play: 'Play on itch.io',
+      demo: 'Try the live demo',
       repo: 'View repository',
       close: 'Close',
     },
@@ -81,6 +84,8 @@ const ui = {
     work: {
       title: 'Progetti',
       featuredCta: 'Architettura e dettagli',
+      demoCta: 'Prova la demo dal vivo',
+      demoNote: 'Funziona nel browser · meglio da desktop',
       details: 'Dettagli',
       role: 'Ruolo',
       screenshotAlt: 'CookLab: vista 3D di una cucina industriale a L con banconi, linea di cottura, frigorifero e scaffalature',
@@ -92,6 +97,7 @@ const ui = {
       engineering: 'Ingegneria e architettura',
       tech: 'Tecnologie',
       play: 'Gioca su itch.io',
+      demo: 'Prova la demo dal vivo',
       repo: 'Vedi il repository',
       close: 'Chiudi',
     },

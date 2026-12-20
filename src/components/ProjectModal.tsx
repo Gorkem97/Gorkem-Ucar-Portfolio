@@ -1,7 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { ExternalLink, Gamepad2, Github, BookOpen, X } from 'lucide-react';
+import { ExternalLink, Gamepad2, Github, BookOpen, Play, X } from 'lucide-react';
 import { Project } from '../types';
 import { useLang } from '../i18n';
+import { getAssetUrl } from '../utils/assets';
 import { SequentialVideoPlayer } from './SequentialVideoPlayer';
 
 interface ProjectModalProps {
@@ -46,7 +47,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
     };
   }, [onClose]);
 
-  const { itchio, github, articleUrl, articleLabel } = project.links;
+  const { itchio, github, articleUrl, articleLabel, demoUrl } = project.links;
   const linkCls = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-bold transition-colors';
 
   return (
@@ -89,8 +90,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             )}
           </header>
 
-          {(itchio || github || articleUrl) && (
+          {(demoUrl || itchio || github || articleUrl) && (
             <div className="flex flex-wrap gap-2.5">
+              {demoUrl && (
+                <a href={getAssetUrl(demoUrl)} target="_blank" rel="noreferrer" className={`${linkCls} bg-accent text-white hover:bg-ink`}>
+                  <Play className="w-4 h-4" /> {t.modal.demo} <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
               {itchio && (
                 <a href={itchio} target="_blank" rel="noreferrer" className={`${linkCls} bg-ink text-white hover:bg-accent`}>
                   <Gamepad2 className="w-4 h-4" /> {t.modal.play} <ExternalLink className="w-3.5 h-3.5" />

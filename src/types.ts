@@ -21,6 +21,7 @@ export interface Project {
   links: {
     github?: string;
     itchio?: string;
+    demoUrl?: string;
     articleUrl?: string;
     articleLabel?: string;
   };

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, Gamepad2, Github } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Gamepad2, Github, Play } from 'lucide-react';
 import { Project } from '../types';
 import { useLang } from '../i18n';
 import { getAssetUrl } from '../utils/assets';
@@ -56,23 +56,9 @@ export const ProjectsSection: React.FC = () => {
 
         {/* ===== Featured: CookLab ===== */}
         <article className="mt-8">
-          <button
-            type="button"
-            onClick={(e) => open(featured, e)}
-            aria-label={`${featured.title}: ${t.work.featuredCta}`}
-            className="block w-full rounded-xl overflow-hidden border border-night-line cursor-zoom-in"
-          >
-            <img
-              src={getAssetUrl(featured.coverImage)}
-              srcSet={`${getAssetUrl('/images/cooklab-1200.webp')} 1200w, ${getAssetUrl(featured.coverImage)} 2000w`}
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              alt={t.work.screenshotAlt}
-              loading="lazy"
-              width={2000}
-              height={1115}
-              className="w-full h-auto"
-            />
-          </button>
+          <div className="aspect-[1920/1074] rounded-xl overflow-hidden border border-night-line bg-black">
+            <SequentialVideoPlayer videos={featured.videos} fallbackImage={featured.coverImage} alt={t.work.screenshotAlt} />
+          </div>
 
           <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12">
             <div className="lg:col-span-5">
@@ -82,13 +68,26 @@ export const ProjectsSection: React.FC = () => {
               <h3 className="mt-1.5 text-3xl sm:text-4xl font-extrabold text-white">{featured.title}</h3>
               <p className="mt-3 text-base leading-relaxed">{featured.subtitle}.</p>
               <p className="mt-3 text-sm text-white/60">{featured.techStack.join(' · ')}</p>
-              <button
-                type="button"
-                onClick={(e) => open(featured, e)}
-                className="mt-5 inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white text-ink text-sm font-bold hover:bg-accent hover:text-white transition-colors cursor-pointer"
-              >
-                {t.work.featuredCta} <ArrowUpRight className="w-4 h-4" />
-              </button>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                {featured.links.demoUrl && (
+                  <a
+                    href={getAssetUrl(featured.links.demoUrl)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-accent text-white text-sm font-bold hover:bg-white hover:text-ink transition-colors"
+                  >
+                    <Play className="w-4 h-4" /> {t.work.demoCta}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={(e) => open(featured, e)}
+                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white text-ink text-sm font-bold hover:bg-accent hover:text-white transition-colors cursor-pointer"
+                >
+                  {t.work.featuredCta} <ArrowUpRight className="w-4 h-4" />
+                </button>
+              </div>
+              {featured.links.demoUrl && <p className="mt-2.5 text-xs text-white/60">{t.work.demoNote}</p>}
             </div>
             <ul className="lg:col-span-7 space-y-3 text-[15px] leading-relaxed">
               {featured.features.map((f) => (
